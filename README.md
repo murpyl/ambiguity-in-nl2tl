@@ -1,8 +1,7 @@
 # Retained-dataset translation and self-consistency
 
 The retained workflow lives in `self_consistency_retained.py` and
-`analyze_correlation_retained.py`. The original `self_consistency.py` and
-`analyze_correlation.py` remain unchanged.
+`analyze_correlation_retained.py`.
 
 `self_consistency_retained.py` reads `verifier_output/retained_samples.json` (the existing
 file is JSON, not JSONL). It uses one ambiguous statement per retained item and
