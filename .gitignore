@@ -56,3 +56,6 @@ tmp/
 /verifier_output/samples/
 /verifier_output/families/
 *.log
+
+#Devin
+/.devin
