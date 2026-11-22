@@ -55,6 +55,7 @@ tmp/
 /verifier_output/requests/
 /verifier_output/samples/
 /verifier_output/families/
+/hard_benchmark/rekey/requests/
 *.log
 
 #Devin
