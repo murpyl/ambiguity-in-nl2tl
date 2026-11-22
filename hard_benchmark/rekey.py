@@ -32,6 +32,7 @@ VOTES_NEEDED = 2
 DISCOVER_BATCH = 10
 SETTINGS = {"temperature": 0, "max_tokens": 32000, "seed": SEED}
 WORKERS = 12
+MODEL_MAX_TOKENS = {"deepseek/deepseek-v4-pro": 128000}  # reasons ~30k tokens on a 10-item discover batch
 OUT = HERE / "rekey"
 SOURCES = {"unified": ROOT / "candidate_screening/merged/unified", "retained": ROOT / "retained_translations"}
 SYNTAX = DISCOVERY_PROMPT[DISCOVERY_PROMPT.index("Use standard LTL"):DISCOVERY_PROMPT.index("Return only")]
@@ -177,7 +178,7 @@ def validate_messages(item, groups, rng):
 
 def run(paid):
     items, rng = load(), random.Random(SEED)
-    cache = BatchCache(OUT, OpenRouterTransport(), SETTINGS) if paid else None
+    cache = BatchCache(OUT, OpenRouterTransport(), SETTINGS, model_max_tokens=MODEL_MAX_TOKENS) if paid else None
     by_key = {i["key"]: i for i in items}
     found = {i["key"]: {} for i in items}
     batches = [items[n:n + DISCOVER_BATCH] for n in range(0, len(items), DISCOVER_BATCH)]
