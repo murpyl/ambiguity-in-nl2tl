@@ -4,7 +4,7 @@ Stages, each cached under hard_benchmark/rekey/ so reruns resume:
   1 discover  each judge blindly lists every reading of each sentence (sentence + propositions only)
   2 validate  Spot merges equivalent readings (judges' plus the old key); each judge rates every reading,
               shown with a trace where it disagrees with another reading; a reading stays with 2 of 3 votes
-  3 faithful  a judge translates each kept reading's English description back to LTL blind; Spot must match
+  3 faithful  a judge translates each kept reading's English description (the one voters saw) back to LTL blind; Spot must match
               the reading's formula (a second judge retries), otherwise the reading is dropped
   4 rewrite   one judge writes a clear sentence per kept reading; a different judge translates it back blind;
               Spot must confirm equivalence, otherwise the third judge tries
@@ -264,7 +264,7 @@ def _run_stages(items, rng, cache, paid, found, batches, pool):
         print(f"validate dry run built {len(items)} prompts from the old keys")
         return
     def faithful(judge, rec, todo):
-        reqs = [dict(id=f"{g['reading_id']}.{i}", text=e) for g in todo for i, e in enumerate(g["english"])]
+        reqs = [dict(id=g["reading_id"], text=g["english"][0]) for g in todo]
         body = dict(propositions=rec["propositions"], requirements=reqs)
         return judge, cache.request("faithful", judge, [{"role": "system", "content": BACK_PROMPT},
                                                         {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
@@ -278,8 +278,8 @@ def _run_stages(items, rng, cache, paid, found, batches, pool):
         for rec, todo, job in jobs:
             judge, back = job.result()
             for g in todo:
-                ltls = [back[f"{g['reading_id']}.{i}"]["ltl"] for i in range(len(g["english"]))]
-                if any(valid(ltl, rec["propositions"]) and equivalent(ltl, g["formula"]) for ltl in ltls):
+                ltl = back[g["reading_id"]]["ltl"]
+                if valid(ltl, rec["propositions"]) and equivalent(ltl, g["formula"]):
                     g["faithful"] = judge
         print(f"faithful attempt {attempt + 1} done: {len(jobs)} calls", flush=True)
     unfaithful = 0
