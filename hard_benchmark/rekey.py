@@ -4,7 +4,9 @@ Stages, each cached under hard_benchmark/rekey/ so reruns resume:
   1 discover  each judge blindly lists every reading of each sentence (sentence + propositions only)
   2 validate  Spot merges equivalent readings (judges' plus the old key); each judge rates every reading,
               shown with a trace where it disagrees with another reading; a reading stays with 2 of 3 votes
-  3 rewrite   one judge writes a clear sentence per kept reading; a different judge translates it back blind;
+  3 faithful  a judge translates each kept reading's English description back to LTL blind; Spot must match
+              the reading's formula (a second judge retries), otherwise the reading is dropped
+  4 rewrite   one judge writes a clear sentence per kept reading; a different judge translates it back blind;
               Spot must confirm equivalence, otherwise the third judge tries
 Items keep only if 2+ readings survive. Output: hard_benchmark/rekeyed.json (read by benchmark.py build)
 and hard_benchmark/rekey_review.md (sheet for human checking).
@@ -261,6 +263,33 @@ def _run_stages(items, rng, cache, paid, found, batches, pool):
     if not paid:
         print(f"validate dry run built {len(items)} prompts from the old keys")
         return
+    def faithful(judge, rec, todo):
+        reqs = [dict(id=f"{g['reading_id']}.{i}", text=e) for g in todo for i, e in enumerate(g["english"])]
+        body = dict(propositions=rec["propositions"], requirements=reqs)
+        return judge, cache.request("faithful", judge, [{"role": "system", "content": BACK_PROMPT},
+                                                        {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
+                                    lambda c: ids_match(c["translations"], "id", [r["id"] for r in reqs], ("ltl",)))
+    for attempt in range(2):
+        jobs = []
+        for n, rec in enumerate(records):
+            todo = [g for g in rec["groups"] if g["kept"] and g["english"] and "faithful" not in g]
+            if todo:
+                jobs.append((rec, todo, pool.submit(faithful, JUDGES[(n + attempt) % 3], rec, todo)))
+        for rec, todo, job in jobs:
+            judge, back = job.result()
+            for g in todo:
+                ltls = [back[f"{g['reading_id']}.{i}"]["ltl"] for i in range(len(g["english"]))]
+                if any(valid(ltl, rec["propositions"]) and equivalent(ltl, g["formula"]) for ltl in ltls):
+                    g["faithful"] = judge
+        print(f"faithful attempt {attempt + 1} done: {len(jobs)} calls", flush=True)
+    unfaithful = 0
+    for rec in records:
+        for g in rec["groups"]:
+            if g["kept"] and "faithful" not in g:
+                g["kept"], g["faithful"] = False, None
+                unfaithful += 1
+    print(f"dropped {unfaithful} voted readings whose formula does not match their English description", flush=True)
+
     def clarify(n, attempt, rec, todo):
         writer, reader = JUDGES[(n + attempt) % 3], JUDGES[(n + attempt + 1) % 3]
         body = dict(propositions=rec["propositions"], readings=[dict(reading_id=g["reading_id"], ltl=g["formula"]) for g in todo])
@@ -322,12 +351,14 @@ def write(records):
              "Votes are gemini / muse / deepseek.", ""]
     for rec in sample:
         lines += [f"## {rec['item_id']}", "", rec["nl"], "",
-                  "| kept | LTL | meaning | votes | origin | your verdict |", "| --- | --- | --- | --- | --- | --- |"]
+                  "| kept | LTL | meaning | votes | matches meaning | origin | your verdict |",
+                  "| --- | --- | --- | --- | --- | --- | --- |"]
         for g in rec["groups"]:
             votes = " / ".join("Y" if g["votes"][j] == "reasonable" else "N" for j in JUDGES)
             origin = "old key" if "old_key" in g["origins"] else "new"
             meaning = (g["english"][0] if g["english"] else "").replace("|", "/")
-            lines.append(f"| {'yes' if g['kept'] else 'no'} | `{g['formula']}` | {meaning} | {votes} | {origin} | |")
+            match = {None: "no"}.get(g.get("faithful", ""), "yes" if g.get("faithful") else "")
+            lines.append(f"| {'yes' if g['kept'] else 'no'} | `{g['formula']}` | {meaning} | {votes} | {match} | {origin} | |")
         lines.append("")
     (HERE / "rekey_review.md").write_text("\n".join(lines))
 
