@@ -17,6 +17,7 @@ import json
 import random
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 import spot
 
@@ -30,6 +31,8 @@ JUDGES = ("google/gemini-4-argon", "meta/muse-spark-1.3", "deepseek/deepseek-v4-
 VOTES_NEEDED = 2
 DISCOVER_BATCH = 10
 SETTINGS = {"temperature": 0, "max_tokens": 32000, "seed": SEED}
+WORKERS = 12
+MODEL_MAX_TOKENS = {"deepseek/deepseek-v4-pro": 128000}  # reasons ~30k tokens on a 10-item discover batch
 OUT = HERE / "rekey"
 SOURCES = {"unified": ROOT / "candidate_screening/merged/unified", "retained": ROOT / "retained_translations"}
 SYNTAX = DISCOVERY_PROMPT[DISCOVERY_PROMPT.index("Use standard LTL"):DISCOVERY_PROMPT.index("Return only")]
@@ -175,7 +178,7 @@ def validate_messages(item, groups, rng):
 
 def run(paid):
     items, rng = load(), random.Random(SEED)
-    cache = BatchCache(OUT, OpenRouterTransport(), SETTINGS) if paid else None
+    cache = BatchCache(OUT, OpenRouterTransport(), SETTINGS, model_max_tokens=MODEL_MAX_TOKENS) if paid else None
     by_key = {i["key"]: i for i in items}
     found = {i["key"]: {} for i in items}
     batches = [items[n:n + DISCOVER_BATCH] for n in range(0, len(items), DISCOVER_BATCH)]
@@ -183,14 +186,26 @@ def run(paid):
         print(f"{len(items)} items, {len(JUDGES)} judges: discover {len(batches) * len(JUDGES)} calls, "
               f"validate {len(items) * len(JUDGES)} calls, rewrite and back-translate about {4 * len(items)} calls")
         print("--- discover example\n" + discover_messages(batches[0][:1])[1]["content"])
-    for judge in JUDGES if paid else ():
-        for batch in batches:
-            def check(content, batch=batch):
-                return {k: interpretations(r) for k, r in
-                        ids_match(content["samples"], "item_id", [i["key"] for i in batch]).items()}
-            for key, readings in cache.request("discover", judge, discover_messages(batch), check).items():
-                found[key][judge] = readings
-    records = []
+    pool = ThreadPoolExecutor(WORKERS)
+    try:
+        _run_stages(items, rng, cache, paid, found, batches, pool)
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)  # stop queued paid calls on error or Ctrl-C
+
+
+def _run_stages(items, rng, cache, paid, found, batches, pool):
+    def discover(judge, batch):
+        def check(content):
+            return {k: interpretations(r) for k, r in
+                    ids_match(content["samples"], "item_id", [i["key"] for i in batch]).items()}
+        return judge, cache.request("discover", judge, discover_messages(batch), check)
+    jobs = [pool.submit(discover, j, b) for j in JUDGES for b in batches] if paid else []
+    for job in jobs:
+        judge, result = job.result()
+        for key, readings in result.items():
+            found[key][judge] = readings
+    print(f"discover done: {len(jobs)} calls", flush=True)
+    records, prepared = [], []
     for item in items:
         groups = group(item, found[item["key"]])
         messages = validate_messages(item, groups, rng)
@@ -198,46 +213,58 @@ def run(paid):
             if item is items[0]:
                 print("--- validate example\n" + messages[1]["content"])
             continue
+        prepared.append((item, groups, messages))
+
+    def judge_item(judge, groups, messages):
         ids = [g["reading_id"] for g in groups]
-        for judge in JUDGES:
-            check = lambda content: ids_match(content["assessments"], "reading_id", ids, ("justification",),
-                                                  ("reasonable", "not_reasonable"))
-            votes = cache.request("validate", judge, messages, check)
+        check = lambda content: ids_match(content["assessments"], "reading_id", ids, ("justification",),
+                                          ("reasonable", "not_reasonable"))
+        return cache.request("validate", judge, messages, check)
+    jobs = [[pool.submit(judge_item, j, groups, messages) for j in JUDGES] for _, groups, messages in prepared]
+    for (item, groups, _), item_jobs in zip(prepared, jobs):
+        for judge, job in zip(JUDGES, item_jobs):
+            votes = job.result()
             for g in groups:
                 g.setdefault("votes", {})[judge] = votes[g["reading_id"]]["verdict"]
                 g.setdefault("why", {})[judge] = votes[g["reading_id"]]["justification"]
         for g in groups:
             g["kept"] = sum(v == "reasonable" for v in g["votes"].values()) >= VOTES_NEEDED
         records.append(dict(item, groups=groups))
+    print(f"validate done: {len(prepared) * len(JUDGES)} calls", flush=True)
     if not paid:
         print(f"validate dry run built {len(items)} prompts from the old keys")
         return
-    for n, rec in enumerate(records):
-        kept = [g for g in rec["groups"] if g["kept"]]
-        rec["clears"] = []
-        if len(kept) < 2:
-            continue
-        for attempt in range(2):
+    def clarify(n, attempt, rec, todo):
+        writer, reader = JUDGES[(n + attempt) % 3], JUDGES[(n + attempt + 1) % 3]
+        body = dict(propositions=rec["propositions"], readings=[dict(reading_id=g["reading_id"], ltl=g["formula"]) for g in todo])
+        rewrites = cache.request("rewrite", writer, [{"role": "system", "content": REWRITE_PROMPT},
+                                                    {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
+                                 lambda c: ids_match(c["rewrites"], "reading_id", [g["reading_id"] for g in todo], ("clear_nl",)))
+        body = dict(propositions=rec["propositions"],
+                    requirements=[dict(id=g["reading_id"], text=rewrites[g["reading_id"]]["clear_nl"]) for g in todo])
+        back = cache.request("back", reader, [{"role": "system", "content": BACK_PROMPT},
+                                             {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
+                             lambda c: ids_match(c["translations"], "id", [g["reading_id"] for g in todo], ("ltl",)))
+        return writer, reader, rewrites, back
+    for attempt in range(2):
+        jobs = []
+        for n, rec in enumerate(records):
+            kept = [g for g in rec["groups"] if g["kept"]]
             todo = [g for g in kept if "clear" not in g]
-            if not todo:
-                break
-            writer, reader = JUDGES[(n + attempt) % 3], JUDGES[(n + attempt + 1) % 3]
-            body = dict(propositions=rec["propositions"], readings=[dict(reading_id=g["reading_id"], ltl=g["formula"]) for g in todo])
-            rewrites = cache.request("rewrite", writer, [{"role": "system", "content": REWRITE_PROMPT},
-                                                        {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
-                                     lambda c: ids_match(c["rewrites"], "reading_id", [g["reading_id"] for g in todo], ("clear_nl",)))
-            body = dict(propositions=rec["propositions"],
-                        requirements=[dict(id=g["reading_id"], text=rewrites[g["reading_id"]]["clear_nl"]) for g in todo])
-            back = cache.request("back", reader, [{"role": "system", "content": BACK_PROMPT},
-                                                 {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
-                                 lambda c: ids_match(c["translations"], "id", [g["reading_id"] for g in todo], ("ltl",)))
+            if len(kept) >= 2 and todo:
+                jobs.append((rec, todo, pool.submit(clarify, n, attempt, rec, todo)))
+        for rec, todo, job in jobs:
+            writer, reader, rewrites, back = job.result()
             for g in todo:
                 ltl = back[g["reading_id"]]["ltl"]
                 if valid(ltl, rec["propositions"]) and equivalent(ltl, g["formula"]):
                     g["clear"] = dict(nl=rewrites[g["reading_id"]]["clear_nl"], writer=writer, reader=reader)
+        print(f"rewrite attempt {attempt + 1} done: {2 * len(jobs)} calls", flush=True)
+    for rec in records:
+        kept = [g for g in rec["groups"] if g["kept"]]
         golds = [g["formula"] for g in kept]
         rec["clears"] = [dict(nl=g["clear"]["nl"], reading=golds.index(g["formula"]), gold=g["formula"])
-                         for g in kept if "clear" in g]
+                         for g in kept if "clear" in g] if len(kept) >= 2 else []
     write(records)
 
 

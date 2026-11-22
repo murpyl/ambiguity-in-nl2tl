@@ -99,6 +99,9 @@ def parse_response(raw):
     content = message.get("content")
     if not isinstance(content, str) or not content.strip():
         raise BatchError("invalid_response", "expected nonempty JSON text", True)
+    fenced = re.fullmatch(r"\s*```(?:json)?\s*\n(.*)\n\s*```\s*", content, re.DOTALL)
+    if fenced:
+        content = fenced.group(1)
     try:
         return json.loads(content, object_pairs_hook=_unique_object,
                           parse_constant=lambda value: (_ for _ in ()).throw(ValueError("nonfinite JSON number")))
