@@ -225,8 +225,8 @@ def prompts():
 def collect(run_dir):
     """Turn raw replies RUN_DIR/<task>_NN.txt into RUN_DIR/<task>.json; reports IDs with no parsed answer."""
     for task in TASKS:
-        found = {}
-        for reply in sorted(run_dir.glob(f"{task}_*.txt")):
+        found, replies = {}, sorted(run_dir.glob(f"{task}_*.txt"))
+        for reply in replies:
             for line in reply.read_text().splitlines():
                 line = line.strip().strip(",")
                 if line.startswith("{"):
@@ -235,7 +235,7 @@ def collect(run_dir):
                         found[obj["id"]] = obj
                     except (json.JSONDecodeError, KeyError):
                         pass
-        if found:
+        if replies:
             expected = {r["id"] for r in json.loads((HERE / f"blind/{task}.json").read_text())}
             (run_dir / f"{task}.json").write_text(json.dumps(list(found.values()), indent=2, ensure_ascii=False))
             print(f"{task}: {len(found)} answers, missing {sorted(expected - set(found))}")
