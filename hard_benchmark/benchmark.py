@@ -189,6 +189,8 @@ TASKS = {
 def prompts():
     out = HERE / "batches"
     out.mkdir(exist_ok=True)
+    for old in out.glob("*.txt"):
+        old.unlink()
     for task, (size, instruction, shape) in TASKS.items():
         rows = json.loads((HERE / f"blind/{task}.json").read_text())
         for n in range(0, len(rows), size):

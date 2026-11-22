@@ -12,121 +12,121 @@ Output: one JSON object per item, one per line, in item order, and nothing else.
 Items:
 
 id: t0091
-Propositions: r = request occurs; c = candidate occurs; p = candidate approval is present; l = log occurs; g = log validation is present; a = response occurs; d = close occurs
-Statement: Only the first request matters, and responses are forbidden before and on it, or forever if none occurs. Ignore candidates and closes on that request step; the window begins next step and its first close is required. Select the first candidate with simultaneous approval, ignoring earlier unapproved candidates; an approved candidate must exist strictly before the close. Respond on the immediately following step. Exactly one log may occur in the window through its closing step, and that log must have validation. A response on selection's own step does not count, but uncounted responses are allowed and logs may coincide with candidates or responses. Later requests are ignored, and activity outside the window is unrestricted except for the stated response ban.
+Propositions: a = a pulse occurs; b = a flash occurs; c = a chime occurs
+Statement: Every pulse must be followed by a flash, with a chime at some strictly later step than that flash.
 
 id: t0092
-Propositions: r = a request is issued; c = the controller closes; a = an acknowledgement is issued; b = the controller is busy; l = the link is up
-Statement: Requests issued while the controller is busy are ignored entirely, and a request issued on the very step of the first close is not counted either. Among counted requests issued strictly before the first close, the last one must be followed by an acknowledgement at some step from that request's own step up to and including the step of the first close. An acknowledgement counts only if the link is up on that step. Only the first close matters; everything after it is unconstrained. If the controller never closes, or no counted request occurs strictly before the first close, nothing is required.
+Propositions: a = a reservation is made; b = a check-in happens; c = it is business hours; d = the reservation is cancelled on the step it is made
+Statement: At the initial step, a check-in does not happen during business hours; at step 1, if a check-in happens during business hours, then at the initial step a reservation was made and not cancelled on the step it was made, and there is no step from step 1 onward where a check-in happens during business hours, a reservation is not both made and not cancelled on that step, a check-in happens during business hours at the immediately following step, and a check-in happens during business hours at every step from step 1 up to that step; and at every step where a reservation is not both made and not cancelled on the step it is made, it is neither the case that at the next step a reservation is not both made and not cancelled while at the step after that a check-in happens during business hours, nor the case that starting two steps later there is some step where a check-in happens during business hours, a reservation is not both made and not cancelled on that step, a check-in happens during business hours at the immediately following step, and a check-in happens during business hours at all steps from two steps later up to that step.
 
 id: t0093
-Propositions: r = request occurs; c = close occurs; l = logging occurs; b = backup occurs; p = red lane marking is present; q = blue lane marking is present; g = permission is present
-Statement: For every request, provide two-step logging and backup with permission under red or blue lane marking, by its first later close. Use two distinct counted steps in order, the log first and the backup second; each needs a lane marking, neither may be the request step, and the backup may be on the closing step. Red or blue is inclusive, either marking may be used when both are present, and different requests may make different choices. That close must eventually occur even when both pieces of service were completed earlier, and a close on the request's own step is ignored. Neither logging nor backup is allowed at the initial step. Overlapping requests keep separate obligations, but one occurrence may count for several requests and later requests never restart an existing window. Only counted occurrences are subject to the lane and permission checks, extra activity is otherwise unrestricted, and if there are no requests only the initial prohibition remains.
+Propositions: t = a trigger occurs; k = a checkpoint occurs; d = a delivery is reported; w = a waiver is in effect; s = shipping happens; e = an error is flagged; p = the step is a priority step
+Statement: At every step where a trigger occurs, both of the following hold: first, a checkpoint eventually occurs at the trigger step or a later step with no checkpoint occurring at any preceding step since the trigger step, and at that first checkpoint step either a waiver is in effect, or a delivery is reported while no error is flagged at that checkpoint step, the next step, or the step two steps after that checkpoint step; and second, shipping happens only on priority steps from the trigger step onward until a step at the trigger step or later where a delivery is reported and no error is flagged, or forever from the trigger step onward if no such step ever occurs.
 
 id: t0094
-Propositions: a = a pulse occurs; b = a flash occurs; c = a request occurs
-Statement: Every request is eventually followed by a pulse and is also eventually followed by a flash, not necessarily at the same step.
+Propositions: a = the first indicator is active; b = the second indicator is active; c = a release occurs
+Statement: The first and second indicators must not be active until a release occurs, and a release must occur.
 
 id: t0095
-Propositions: a = a pulse occurs; b = a flash occurs; c = a chime occurs
-Statement: A pulse is to be followed later by a flash and, later still, a chime.
+Propositions: a = the state is active; b = a release occurs
+Statement: Either the state is active at every step from the initial step onward, or a release occurs at the initial step or some later step and the state is active at every step strictly before the first step at which a release occurs.
 
 id: t0096
-Propositions: a = a request occurs; b = the first signal is active; c = the second signal is active; d = a release occurs
-Statement: A request requires the first or second signal to stay active until a release, which must eventually occur.
+Propositions: a = a pulse occurs; b = a flash occurs; c = a start occurs; d = a finish occurs
+Statement: Whenever a start occurs, if a finish eventually occurs, then both a pulse and a flash occur strictly before that finish.
 
 id: t0097
-Propositions: a = a request occurs; b = a pulse occurs; c = a flash occurs
-Statement: Whenever a request occurs, the same step must contain either a pulse or a flash, but not both.
+Propositions: a = a request occurs; b = the response is active
+Statement: At every step after the initial step, if a request occurs at that step, then the response is active at that same step.
 
 id: t0098
-Propositions: a = a request occurs; b = the first signal is active; c = the second signal is active; d = a release occurs
-Statement: For each request, at least one of the signals remains active unless released (release optional).
+Propositions: a = the first indicator is active; b = the second indicator is active
+Statement: At the initial step or at some later step, the first indicator and the second indicator are not both active at the same step.
 
 id: t0099
-Propositions: v = the sensor value is high; s = a sample is taken; e = the sensor error flag is up; u = the stored value is used; o = the use reports high
-Statement: A device keeps a single stored bit, initially empty (reads as low). Each sample taken while the error flag is down stores the sensor's current value, replacing the old one; samples taken while the flag is up are discarded. A use reports exactly the stored value, where a use in the same step as a valid sample reads that step's new sample. Every use consumes the store: after any use step the store is empty until the next valid sample, so a further use before a new sample reports low. The report line is unconstrained at steps without a use and the sensor value matters only in sample steps.
+Propositions: a = a request occurs; b = the response is active; c = the response is permitted
+Statement: At every step from the current step onward, if a request occurs and the response is permitted at that step then the response is active at that step or at some later step.
 
 id: t0100
-Propositions: a = the first indicator is active; b = the second indicator is active; c = a pulse occurs; d = a release occurs
-Statement: Whenever a pulse occurs, the first and second indicators must not be active until a release occurs at that step or later, and such a release is required.
+Propositions: a = the state is active; b = the indicator is lit
+Statement: The indicator must become lit at every step onward starting at some current or later step, and the state is active at every step before that starting step.
 
 id: t0101
-Propositions: j = a job arrives; p = worker p is serving; q = worker q is serving; f = finish occurs; c = a cancel is signalled; l = the arrival is logged; o = an overload is signalled
-Statement: Never p and q together. For every counting arrival: either an overload is on that step, or the log is on that step and from the next step a single fixed worker serves on every step until a finish occurs, or forever if finish never occurs.
+Propositions: t = a trigger occurs; k = a checkpoint occurs; d = a delivery is reported; w = a waiver is in effect; s = shipping happens; e = an error is flagged; p = the step is a priority step
+Statement: Every trigger, including one at the first step, must eventually be followed by a checkpoint; the trigger's checkpoint is the first checkpoint occurring at or after the trigger step. For each trigger, once its checkpoint is fixed, a delivery must be made within two steps—on the anchoring step itself or either of the two steps following it—unless a waiver is in effect at that time. The waiver is read on a single step, either the trigger step or the checkpoint step. A delivery reported on a step with an error does not count as a delivery for any purpose. After each trigger, no shipping is allowed until a counting delivery, except on priority steps, where shipping is always allowed. The bar covers the trigger step and every later step strictly before the first counting delivery at or after the trigger.
 
 id: t0102
-Propositions: r = request occurs; c = checkpoint occurs; d = close occurs; a = service occurs; b = receipt occurs; p = permission is present; h = hold is present
-Statement: Initially service and receipt are forbidden, and every request must have a checkpoint strictly later. Every request incurs the work duties: use its first later checkpoint and require service on the immediately following step. Require a receipt strictly after the request and no later than its first later close; if no close occurs, a receipt is still eventually required. A close is not required and constrains only the receipt, not service. Ignore checkpoints and closes on the request step, exclude checkpoint-step service, and allow a receipt on its close. Every counted service and receipt needs permission and no hold; overlaps do not cancel duties, and occurrences may be shared. Other activity is unrestricted except for the initial ban, which is the only requirement without requests.
-
-id: t0103
-Propositions: a = a pulse occurs; b = a light is on
-Statement: Every pulse requires the light to be on at that step and at all later steps.
-
-id: t0104
-Propositions: r = a request arrives; w = the window is open on this step; k = an acknowledgement arrives; s = an escalation is raised; p = the request arriving on this step is a priority request
-Statement: A request r is effective only on a step on which w is open; other requests are ignored completely. An effective request must be acknowledged by k on the first or second step after it, and an effective priority request (p) on the first step after it; the request's own step never counts. An acknowledgement acknowledges every effective request from earlier steps still pending and never a request arriving on the same step. On a step with both an acknowledgement and a new effective request, the acknowledgement is applied first, so the earlier requests count as acknowledged before the new one arrives. Whenever an effective request arrives on a step without k while an effective request from an earlier step is still unacknowledged, an escalation s must be raised on the step right after the new request. Initially nothing is pending.
-
-id: t0105
-Propositions: a = a pulse occurs; b = a flash occurs
-Statement: Every pair of pulses on consecutive steps must be followed by a flash.
-
-id: t0106
-Propositions: a = the state is active; b = a release occurs
-Statement: From every step onward, the state must stay active until a release occurs.
-
-id: t0107
-Propositions: a = the state is active; b = a release occurs; c = a request occurs
-Statement: Whenever a request occurs, starting at the next step the state must remain active until a release, or forever if no release occurs.
-
-id: t0108
-Propositions: a = a request arrives; c = a close occurs; p = a log is performed; q = a backup is performed; r = lane R is available for an action; s = lane S is available for an action
-Statement: Choose either lane R or lane S once for all requests. For every request, a close must occur strictly later, and there must be a log step and a backup step, each strictly after the request and at or before its first later close, with the chosen lane available at both. The two steps may coincide but need not. A close on the request step does not close its new window. Overlapping windows remain active, and actions may serve several requests. Both lanes may be available together; other availability and extra actions are unrestricted. No requests means no duties.
-
-id: t0109
-Propositions: a = a pulse occurs; b = a flash occurs
-Statement: A pulse must never be followed by a flash.
-
-id: t0110
-Propositions: f = a failure is reported; m = maintenance mode is active; z = the reset command arrives; c = a status check is made; o = the alarm shows at the check
-Statement: A monitor counts failures reported outside maintenance mode; failures during maintenance are permitted but not counted. The count starts at zero, each counted failure adds one, and it saturates at two. A reset sets the count to zero, and a failure arriving in the same step as a reset is discarded. Failures and resets take effect from the following step: at every check step the alarm must show exactly when the count produced by all events strictly before that step is at least two, so a check in the same step as the second failure or as a reset still sees the earlier count; at non-check steps the alarm line is unconstrained.
-
-id: t0111
-Propositions: a = a request arrives; c = a close occurs; p = a log is performed; q = a backup is performed; r = lane R is available for an action; s = lane S is available for an action
-Statement: For each request independently, choose lane R or lane S. A close must occur strictly later, and there must be a log step and a backup step, each strictly after the request and at or before its first later close, with that same chosen lane available at both. These steps may coincide but need not, and different requests may choose different lanes. A close on a request step does not close its new window. Overlapping windows remain active, and actions may serve several requests. Both lanes may be available together; other availability and extra actions are unrestricted. No requests means no duties.
-
-id: t0112
-Propositions: a = a request occurs; b = the first signal is active; c = the second signal is active; d = a release occurs
-Statement: After every request, either signal remains active until release, or remains active forever if no release occurs.
-
-id: t0113
-Propositions: q = chair opens the meeting; r = chair closes the meeting; d = meeting is dissolved; p = Pat speaks out of turn; g = chair grants Pat the floor
-Statement: Consider any meeting opened by the chair (not on a turn that also closes or dissolves) that later actually ends by closing or dissolution. From the opening turn up to but not including the ending turn, Pat may have at most two maximal stretches of consecutive turns on which Pat speaks out of turn without being granted the floor; a granted turn or a quiet turn ends a stretch. A meeting that never ends imposes nothing. A repeated opening during a running meeting changes nothing.
-
-id: t0114
 Propositions: a = a signal is active; b = an indicator is active
 Statement: The signal and the indicator must keep being active for two consecutive steps.
 
-id: t0115
+id: t0103
+Propositions: a = the state is active; b = a release occurs; c = the indicator is lit
+Statement: The state must remain active until a release occurs while the indicator is lit.
+
+id: t0104
+Propositions: a = the state is active; b = a release occurs; c = a request occurs
+Statement: Whenever a request occurs, the state must remain active until a release occurs.
+
+id: t0105
+Propositions: r = request occurs; c = checkpoint occurs; d = close occurs; a = service occurs; b = receipt occurs; p = permission is present; h = hold is present
+Statement: For a request, use its first later checkpoint and then perform service; provide a receipt by its first later close, a deadline that applies only to the receipt. Every request must eventually have a later checkpoint regardless of whether any work is counted for it, but no close is required. A checkpoint or close on a request's own step is ignored for that request, service on the checkpoint's own step does not count, and a receipt on its closing step does count. Every counted service and receipt must be permitted and free of a hold, so a hold wins when permission is present at the same time. Initially neither service nor receipt may occur, but otherwise uncounted occurrences are unrestricted. Requests may overlap, obligations already taken on are never cancelled by later requests, and a counted occurrence may serve several requests. If there are no requests, only the initial prohibition applies.
+
+id: t0106
+Propositions: a = a request occurs; b = the first signal is active; c = the second signal is active; d = a release occurs
+Statement: At every step where a request occurs, a release must occur at that same step or a later step, and at least one of the following holds: the first signal is active at every step from the request up to but not necessarily including that release, or the second signal is active at every step from the request up to but not necessarily including that release.
+
+id: t0107
+Propositions: a = the state is active; b = a release occurs
+Statement: At the initial step or some later step, a release occurs (meaning at least once at the initial step or some later step, a release occurs, possibly preceded by steps where the state is active).
+
+id: t0108
+Propositions: q = chair opens the meeting; r = chair closes the meeting; d = meeting is dissolved; p = Pat speaks out of turn; g = chair grants Pat the floor
+Statement: After the chair opens the meeting and until the chair closes the meeting or the meeting is dissolved (if either ever happens), Pat may speak out of turn without the chair granting the floor in at most two separate periods (contiguous blocks of steps), and after the second such period, Pat must not speak out of turn without the chair granting the floor until the meeting is closed or dissolved.
+
+id: t0109
+Propositions: a = a request occurs; b = the response is active
+Statement: There must be a request with an active response.
+
+id: t0110
+Propositions: a = a request occurs; b = the response is active
+Statement: If a request occurs at the step immediately following the initial step, then the response is active at the initial step.
+
+id: t0111
 Propositions: a = the first indicator is active; b = the second indicator is active
-Statement: At some point, it is not the case that both indicators are active.
+Statement: At some point, the first and second indicators must not be active.
+
+id: t0112
+Propositions: a = a pulse occurs; b = a flash occurs
+Statement: At every step from the current step onward, there is a step at that step or later at which a pulse occurs and a flash occurs at that same pulse step or at some later step.
+
+id: t0113
+Propositions: a = the state is active; b = a release occurs; c = the indicator is lit
+Statement: At the initial step or some later step, both a release occurs and the indicator is lit at the same step, and the state is active at every step strictly before the first such step.
+
+id: t0114
+Propositions: a = an arm occurs; c = a close occurs; d = a check occurs; p = a receipt is emitted; q = an archive is performed; w = the waiver flag is set
+Statement: Either an arm never occurs, or an arm does not occur at any step before a step, which may be the initial step, at which an arm occurs and at that same arm step either the waiver flag is set or, starting at the immediately following step, either a close never occurs thereafter or a close does not occur at any step before a step, which may be that following step or later, at which a close occurs and at that same close step either the waiver flag is set or both a receipt is emitted at that same close step and, starting at that same close step, either a check never occurs thereafter or a check does not occur at any step before a step, which may be that close step or later, at which a check occurs and an archive is performed at that same check step.
+
+id: t0115
+Propositions: a = the first indicator is active; b = the second indicator is active; c = a release occurs
+Statement: If a release occurs at the current step or a later step then at every step before the first such release it is not the case that the first indicator is active and the second indicator is active, and if no release ever occurs then at every step from the current step onward it is not the case that the first indicator is active and the second indicator is active.
 
 id: t0116
-Propositions: r = request occurs; c = checkpoint occurs; d = close occurs; a = service occurs; b = receipt occurs; p = permission is present; h = hold is present
-Statement: Initially service and receipt are forbidden, and every request, selected or not, must have a checkpoint strictly later. If any requests occur, at least one must satisfy both work duties: use its first later checkpoint and perform service on the immediately following step. If that same request has a later close, it needs a receipt strictly after the request and by its first later close; otherwise no receipt is required. Closes are optional and constrain only receipts, not service. Ignore checkpoints and closes on a request step, exclude checkpoint-step service, and allow a receipt on its close. Every counted service and receipt needs permission and no hold; later requests do not cancel selected duties, and occurrences may be shared. Other activity is unrestricted except for the initial ban, which is the only requirement without requests.
+Propositions: a = a pulse occurs; b = a flash occurs; c = a request occurs; d = a stop occurs
+Statement: At every step, if a request occurs then no stop occurs at that same step and starting at the next step both of the following must eventually happen with no stop on any step from the next step up to but excluding the happening step: a pulse occurs with no stop at the same step, and a flash occurs with no stop at the same step, where the pulse and the flash may happen at the same step as each other and either may happen at the immediate next step.
 
 id: t0117
-Propositions: a = a pulse occurs; b = a light is on
-Statement: A pulse requires the light to stay on from that step onward.
+Propositions: a = the state is active; b = a release occurs
+Statement: Either a release occurs at the initial step or some later step, or starting from the initial step or some later step, the state remains active at every step thereafter.
 
 id: t0118
-Propositions: a = a pulse occurs; b = a light is on
-Statement: There is a pulse after which the light stays on from the next step onward.
+Propositions: a = a pulse occurs; b = a flash occurs; c = a chime occurs
+Statement: Whenever a pulse occurs, eventually a flash occurs, and then at least one step after that flash, eventually a chime occurs.
 
 id: t0119
-Propositions: a = activation occurs; c = close occurs; l = logging occurs; b = backup occurs; p = red permission is present; q = blue permission is present; h = alarm is present; k = fault is present
-Statement: Activation is optional, and only its first occurrence matters. Logging and backup are forbidden before and on that occurrence, or forever if it never occurs. Ignore a close on the activation step; the window runs from the next step through its first close, which must eventually occur even after early completion. Require a logging occurrence and a backup occurrence in the window, possibly together. Each counted occurrence independently needs exactly one of red and blue permission, no alarm, and no fault; the chosen permission may differ between occurrences. Uncounted activity inside the window and all activity after its close are unrestricted.
+Propositions: a = a request occurs; b = a pulse occurs; c = a flash occurs
+Statement: At every step from the initial step onward, if a request occurs at that step, then at the immediately next step either a pulse occurs or a flash occurs, but not both.
 
 id: t0120
-Propositions: a = a pulse occurs; b = a flash occurs
-Statement: If two pulses occur on consecutive steps, a flash occurs at the next step after the pair.
+Propositions: a = the state is active; b = a release occurs
+Statement: At some step, the state is active and remains active at least until a release occurs (and is active when the release occurs), and if no release occurs after that step, the state remains active forever.
