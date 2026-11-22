@@ -25,7 +25,7 @@ from check_candidates import atoms
 from dataset_verifier import DISCOVERY_PROMPT
 from hard_benchmark.benchmark import HERE, ROOT, SEED, aut, concretize, equivalent, neg, render
 from ltl import parse
-from verifier_transport import BatchCache, OpenRouterTransport
+from verifier_transport import BatchCache, BatchError, OpenRouterTransport, request_directory_name
 
 JUDGES = ("google/gemini-4-argon", "meta/muse-spark-1.3", "deepseek/deepseek-v4-pro")
 VOTES_NEEDED = 2
@@ -33,6 +33,33 @@ DISCOVER_BATCH = 10
 SETTINGS = {"temperature": 0, "max_tokens": 32000, "seed": SEED}
 WORKERS = 12
 MODEL_MAX_TOKENS = {"deepseek/deepseek-v4-pro": 128000}  # reasons ~30k tokens on a 10-item discover batch
+LONG_MAX_TOKENS = 256000  # one retry with this limit when a judge's reasoning overruns
+
+
+class Cache:
+    """Retry a truncated request once with a higher limit; finished calls keep their cache identity."""
+
+    def __init__(self):
+        transport = OpenRouterTransport()
+        self.normal = BatchCache(OUT, transport, SETTINGS, model_max_tokens=MODEL_MAX_TOKENS)
+        self.long = BatchCache(OUT, transport, SETTINGS, model_max_tokens={j: LONG_MAX_TOKENS for j in JUDGES})
+
+    def truncated_before(self, stage, model, messages):
+        settings = {**SETTINGS, "max_tokens": MODEL_MAX_TOKENS.get(model, SETTINGS["max_tokens"])}
+        identity = {"cache_version": 1, "stage": stage, "model": model, "messages": messages, "settings": settings}
+        attempts = OUT / "requests" / request_directory_name(identity) / "attempts.json"
+        return attempts.exists() and any(a.get("category") == "output_truncated"
+                                         for a in json.loads(attempts.read_text()))
+
+    def request(self, stage, model, messages, check):
+        if self.truncated_before(stage, model, messages):
+            return self.long.request(stage, model, messages, check)
+        try:
+            return self.normal.request(stage, model, messages, check)
+        except BatchError as error:
+            if error.category != "output_truncated":
+                raise
+            return self.long.request(stage, model, messages, check)
 OUT = HERE / "rekey"
 SOURCES = {"unified": ROOT / "candidate_screening/merged/unified", "retained": ROOT / "retained_translations"}
 SYNTAX = DISCOVERY_PROMPT[DISCOVERY_PROMPT.index("Use standard LTL"):DISCOVERY_PROMPT.index("Return only")]
@@ -178,7 +205,7 @@ def validate_messages(item, groups, rng):
 
 def run(paid):
     items, rng = load(), random.Random(SEED)
-    cache = BatchCache(OUT, OpenRouterTransport(), SETTINGS, model_max_tokens=MODEL_MAX_TOKENS) if paid else None
+    cache = Cache() if paid else None
     by_key = {i["key"]: i for i in items}
     found = {i["key"]: {} for i in items}
     batches = [items[n:n + DISCOVER_BATCH] for n in range(0, len(items), DISCOVER_BATCH)]
