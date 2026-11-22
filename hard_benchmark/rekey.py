@@ -186,7 +186,13 @@ def run(paid):
               f"validate {len(items) * len(JUDGES)} calls, rewrite and back-translate about {4 * len(items)} calls")
         print("--- discover example\n" + discover_messages(batches[0][:1])[1]["content"])
     pool = ThreadPoolExecutor(WORKERS)
+    try:
+        _run_stages(items, rng, cache, paid, found, batches, pool)
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)  # stop queued paid calls on error or Ctrl-C
 
+
+def _run_stages(items, rng, cache, paid, found, batches, pool):
     def discover(judge, batch):
         def check(content):
             return {k: interpretations(r) for k, r in
