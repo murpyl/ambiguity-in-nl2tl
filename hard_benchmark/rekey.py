@@ -88,11 +88,26 @@ def valid(formula, props):
         return False
 
 
-def ids_match(rows, field, expected):
+def ids_match(rows, field, expected, required=(), verdicts=None):
+    """Reject (so the cache retries) any response missing IDs, fields or allowed verdicts."""
     got = [r[field] for r in rows]
     if sorted(got) != sorted(expected):
         raise ValueError(f"expected {field}s {sorted(expected)}, got {sorted(got)}")
+    for r in rows:
+        for name in required:
+            if not isinstance(r.get(name), str) or not r[name].strip():
+                raise ValueError(f"{r[field]}: missing {name}")
+        if verdicts and r.get("verdict") not in verdicts:
+            raise ValueError(f"{r[field]}: verdict must be one of {verdicts}")
     return {r[field]: r for r in rows}
+
+
+def interpretations(sample):
+    rows = sample["interpretations"]
+    for r in rows:
+        if not isinstance(r.get("clear_nl"), str) or not isinstance(r.get("ltl"), str):
+            raise ValueError(f"{sample['item_id']}: interpretations need clear_nl and ltl text")
+    return rows
 
 
 def discover_messages(batch):
@@ -171,7 +186,7 @@ def run(paid):
     for judge in JUDGES if paid else ():
         for batch in batches:
             def check(content, batch=batch):
-                return {k: r["interpretations"] for k, r in
+                return {k: interpretations(r) for k, r in
                         ids_match(content["samples"], "item_id", [i["key"] for i in batch]).items()}
             for key, readings in cache.request("discover", judge, discover_messages(batch), check).items():
                 found[key][judge] = readings
@@ -185,7 +200,8 @@ def run(paid):
             continue
         ids = [g["reading_id"] for g in groups]
         for judge in JUDGES:
-            check = lambda content: ids_match(content["assessments"], "reading_id", ids)
+            check = lambda content: ids_match(content["assessments"], "reading_id", ids, ("justification",),
+                                                  ("reasonable", "not_reasonable"))
             votes = cache.request("validate", judge, messages, check)
             for g in groups:
                 g.setdefault("votes", {})[judge] = votes[g["reading_id"]]["verdict"]
@@ -209,12 +225,12 @@ def run(paid):
             body = dict(propositions=rec["propositions"], readings=[dict(reading_id=g["reading_id"], ltl=g["formula"]) for g in todo])
             rewrites = cache.request("rewrite", writer, [{"role": "system", "content": REWRITE_PROMPT},
                                                         {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
-                                     lambda c: ids_match(c["rewrites"], "reading_id", [g["reading_id"] for g in todo]))
+                                     lambda c: ids_match(c["rewrites"], "reading_id", [g["reading_id"] for g in todo], ("clear_nl",)))
             body = dict(propositions=rec["propositions"],
                         requirements=[dict(id=g["reading_id"], text=rewrites[g["reading_id"]]["clear_nl"]) for g in todo])
             back = cache.request("back", reader, [{"role": "system", "content": BACK_PROMPT},
                                                  {"role": "user", "content": json.dumps(body, ensure_ascii=False)}],
-                                 lambda c: ids_match(c["translations"], "id", [g["reading_id"] for g in todo]))
+                                 lambda c: ids_match(c["translations"], "id", [g["reading_id"] for g in todo], ("ltl",)))
             for g in todo:
                 ltl = back[g["reading_id"]]["ltl"]
                 if valid(ltl, rec["propositions"]) and equivalent(ltl, g["formula"]):
