@@ -359,16 +359,17 @@ def review(records):
              "Readings are in random order. Do not open rekey_review_key.json until you finish.", ""]
     key = []
     for n, rec in enumerate(sample, 1):
-        groups = rng.sample(rec["groups"], len(rec["groups"]))
+        described = [g for g in rec["groups"] if g["english"]]  # undescribed readings are always dropped
+        groups = rng.sample(described, len(described))
         props = ", ".join(f"`{k}` = {v}" for k, v in rec["propositions"].items())
         lines += [f"## Item {n}", "", rec["nl"], "", props, "",
                   "| reading | LTL | meaning | your verdict |", "| --- | --- | --- | --- |"]
         readings = []
         for r, g in enumerate(groups, 1):
-            meaning = (g["english"][0] if g["english"] else "").replace("|", "/")
-            lines.append(f"| R{r} | `{g['formula']}` | {meaning} | |")
+            formula, meaning = g["formula"].replace("|", "\\|"), g["english"][0].replace("|", "/")
+            lines.append(f"| R{r} | `{formula}` | {meaning} | |")
             readings.append(dict(reading=f"R{r}", formula=g["formula"], kept=g["kept"], votes=g["votes"],
-                                 matches_meaning=g.get("faithful"), origin="old key" if "old_key" in g["origins"] else "new"))
+                                 matches_meaning="not checked" if "faithful" not in g else g["faithful"] or "failed", origin="old key" if "old_key" in g["origins"] else "new"))
         lines.append("")
         key.append(dict(item=n, item_id=rec["item_id"], readings=readings))
     (HERE / "rekey_review.md").write_text("\n".join(lines))

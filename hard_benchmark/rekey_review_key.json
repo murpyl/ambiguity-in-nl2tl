@@ -36,7 +36,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -102,7 +102,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -114,7 +114,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -126,7 +126,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -138,7 +138,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -150,7 +150,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -162,7 +162,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -186,7 +186,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -198,7 +198,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -210,7 +210,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -222,7 +222,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       }
     ]
@@ -252,7 +252,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -264,7 +264,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -276,7 +276,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       }
     ]
@@ -294,7 +294,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -318,7 +318,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       }
     ]
@@ -336,7 +336,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -372,7 +372,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -384,7 +384,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -396,7 +396,7 @@
           "meta/muse-spark-1.3": "reasonable",
           "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "failed",
         "origin": "new"
       },
       {
@@ -408,7 +408,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       }
     ]
@@ -426,7 +426,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -438,7 +438,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -462,7 +462,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -474,7 +474,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       }
     ]
@@ -516,7 +516,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -528,7 +528,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -540,7 +540,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -552,7 +552,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -576,7 +576,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -600,7 +600,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -612,7 +612,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       }
     ]
@@ -630,7 +630,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -642,7 +642,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -654,7 +654,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -666,7 +666,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
@@ -678,7 +678,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -690,7 +690,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -714,7 +714,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -750,7 +750,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -774,7 +774,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -786,7 +786,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -798,7 +798,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -810,7 +810,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       }
     ]
@@ -851,15 +851,15 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "G(t -> F k) && G(t -> (((!k) U (k && (w || (d && !e) || X(d && !e) || X X(d && !e)))) && ((!s || p) U (d && !e))))",
+        "formula": "G (t -> ( ( (p | !s) W (d & !e) ) & ( (w & F k) | ( !w & ( (k & ( w | ( (d & !e) | X(d & !e) | X X(d & !e) ) ) ) | ( (!k) U (k & ( w | ( (d & !e) | X(d & !e) | X X(d & !e) ) ) ) ) ) ) ) ) )",
         "kept": false,
         "votes": {
           "google/gemini-4-argon": "not_reasonable",
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
-        "origin": "old key"
+        "matches_meaning": "not checked",
+        "origin": "new"
       },
       {
         "reading": "R2",
@@ -875,42 +875,6 @@
       },
       {
         "reading": "R3",
-        "formula": "G (t -> ( ( (p | !s) W (d & !e) ) & ( (w & F k) | ( !w & ( (k & ( w | ( (d & !e) | X(d & !e) | X X(d & !e) ) ) ) | ( (!k) U (k & ( w | ( (d & !e) | X(d & !e) | X X(d & !e) ) ) ) ) ) ) ) ) )",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R4",
-        "formula": "G(t -> F k) && G(t -> ((w || (d && !e) || X(d && !e) || X X(d && !e)) && ((!s || p) U (d && !e))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R5",
-        "formula": "G(t -> F k) && G(t -> ((((!k) U (k && w)) || (d && !e) || X(d && !e) || X X(d && !e)) && ((!s || p) W (d && !e))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R6",
         "formula": "G(t -> (((s -> p) W (d & !e)) & ((!k) U (k & (w | ((d & !e) | X(d & !e) | XX(d & !e))))) | (w & F k)))",
         "kept": false,
         "votes": {
@@ -918,11 +882,11 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
-        "reading": "R7",
+        "reading": "R4",
         "formula": "G(t -> F k) && G(t -> ((w || ((!k) U (k && ((d && !e) || X(d && !e) || X X(d && !e))))) && ((!s || p) W (d && !e))))",
         "kept": true,
         "votes": {
@@ -934,31 +898,19 @@
         "origin": "old key"
       },
       {
-        "reading": "R8",
-        "formula": "G(t -> F k) && G(t -> ((w || ((!k) U (k && ((d && !e) || X(d && !e) || X X(d && !e))))) && ((!s || p) U (d && !e))))",
+        "reading": "R5",
+        "formula": "G(t -> F k) && G(t -> ((((!k) U (k && w)) || (d && !e) || X(d && !e) || X X(d && !e)) && ((!s || p) W (d && !e))))",
         "kept": false,
         "votes": {
-          "google/gemini-4-argon": "not_reasonable",
+          "google/gemini-4-argon": "reasonable",
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       },
       {
-        "reading": "R9",
-        "formula": "G(t -> F k) && G(t -> ((((!k) U (k && w)) || (d && !e) || X(d && !e) || X X(d && !e)) && ((!s || p) U (d && !e))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R10",
+        "reading": "R6",
         "formula": "G(t -> F k) && G(t -> ((w || (d && !e) || X(d && !e) || X X(d && !e)) && ((!s || p) W (d && !e))))",
         "kept": false,
         "votes": {
@@ -966,7 +918,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "old key"
       }
     ]
@@ -977,18 +929,6 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "G (a -> X b)",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R2",
         "formula": "G((a -> (F b)))",
         "kept": true,
         "votes": {
@@ -1000,7 +940,7 @@
         "origin": "old key"
       },
       {
-        "reading": "R3",
+        "reading": "R2",
         "formula": "G((a -> b))",
         "kept": true,
         "votes": {
@@ -1010,6 +950,18 @@
         },
         "matches_meaning": "google/gemini-4-argon",
         "origin": "old key"
+      },
+      {
+        "reading": "R3",
+        "formula": "G (a -> X b)",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "new"
       }
     ]
   },
@@ -1019,18 +971,6 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "(G (c -> X !(a & b)))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R2",
         "formula": "(G (c -> (X ((! a) & (! b)))))",
         "kept": true,
         "votes": {
@@ -1039,6 +979,18 @@
           "deepseek/deepseek-v4-pro": "reasonable"
         },
         "matches_meaning": "google/gemini-4-argon",
+        "origin": "old key"
+      },
+      {
+        "reading": "R2",
+        "formula": "(G (c -> X !(a & b)))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
         "origin": "old key"
       }
     ]
@@ -1056,7 +1008,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -1073,6 +1025,18 @@
       },
       {
         "reading": "R3",
+        "formula": "(a -> s) && (!s -> X(a -> s)) && G((s -> a) && (r -> (a -> s)) && (s -> X(r || (!s && X(r || !s)))) && ((r && !s) -> X(a -> s)) && ((!s && X !s) -> X X(a -> s)) && (s -> (p || q)))",
+        "kept": true,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "meta/muse-spark-1.3",
+        "origin": "old key"
+      },
+      {
+        "reading": "R4",
         "formula": "(a -> s) && (!a -> X(a -> s)) && G((s -> a) && (r -> (a -> s)) && (a -> X(r || (!s && X(r || !s)))) && ((r && !a) -> X(a -> s)) && ((!a && X !a) -> X X(a -> s)) && (s -> (p || q)))",
         "kept": true,
         "votes": {
@@ -1084,7 +1048,7 @@
         "origin": "old key"
       },
       {
-        "reading": "R4",
+        "reading": "R5",
         "formula": "G ( s -> a ) & G ( X s -> (!s | X r) ) & G ( X X s -> (!s | X r | X X r) ) & G ( s -> ((p & !q) | (!p & q)) )",
         "kept": false,
         "votes": {
@@ -1092,20 +1056,8 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
-      },
-      {
-        "reading": "R5",
-        "formula": "(a -> s) && (!s -> X(a -> s)) && G((s -> a) && (r -> (a -> s)) && (s -> X(r || (!s && X(r || !s)))) && ((r && !s) -> X(a -> s)) && ((!s && X !s) -> X X(a -> s)) && (s -> (p || q)))",
-        "kept": true,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": "meta/muse-spark-1.3",
-        "origin": "old key"
       },
       {
         "reading": "R6",
@@ -1169,7 +1121,7 @@
       },
       {
         "reading": "R2",
-        "formula": "(a W b)",
+        "formula": "b R a",
         "kept": true,
         "votes": {
           "google/gemini-4-argon": "reasonable",
@@ -1177,7 +1129,7 @@
           "deepseek/deepseek-v4-pro": "reasonable"
         },
         "matches_meaning": "google/gemini-4-argon",
-        "origin": "old key"
+        "origin": "new"
       },
       {
         "reading": "R3",
@@ -1193,7 +1145,7 @@
       },
       {
         "reading": "R4",
-        "formula": "b R a",
+        "formula": "(a W b)",
         "kept": true,
         "votes": {
           "google/gemini-4-argon": "reasonable",
@@ -1201,7 +1153,7 @@
           "deepseek/deepseek-v4-pro": "reasonable"
         },
         "matches_meaning": "google/gemini-4-argon",
-        "origin": "new"
+        "origin": "old key"
       }
     ]
   },
@@ -1223,6 +1175,30 @@
       },
       {
         "reading": "R2",
+        "formula": "G((q && !r) -> (((p && !m) -> X(s && !r)) W r))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "old key"
+      },
+      {
+        "reading": "R3",
+        "formula": "G((q && !r) -> (((p && !m) -> X s) W r))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "old key"
+      },
+      {
+        "reading": "R4",
         "formula": "G((q && !r) -> (((p && !m) -> X(!r U (s && !r))) W r))",
         "kept": true,
         "votes": {
@@ -1234,7 +1210,7 @@
         "origin": "old key"
       },
       {
-        "reading": "R3",
+        "reading": "R5",
         "formula": "G((q && !r) -> (((p && !m) -> X F s) W r))",
         "kept": true,
         "votes": {
@@ -1243,30 +1219,6 @@
           "deepseek/deepseek-v4-pro": "reasonable"
         },
         "matches_meaning": "google/gemini-4-argon",
-        "origin": "old key"
-      },
-      {
-        "reading": "R4",
-        "formula": "G((q && !r) -> (((p && !m) -> X(s && !r)) W r))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R5",
-        "formula": "G((q && !r) -> (((p && !m) -> X s) W r))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
         "origin": "old key"
       }
     ]
@@ -1284,47 +1236,23 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
         "reading": "R2",
-        "formula": "(!(b & c)) & (G(((b & c) -> (!(X(b & c)) & !(X(X(b & c))))) & ((!(a & (!d))) -> (X((!(a & (!d))) -> (X(!(b & c)))))) & ((!(a & (!d))) -> (X((b & c) -> (X((!(a & (!d))) -> (X(!(b & c)))))))) & (((b & c) & (!(a & (!d)))) -> (X((a & (!d)) -> (X((b & c) -> (X((!(a & (!d))) -> (X(!(b & c))))))))))))",
+        "formula": "((((((b & c) -> (a & (!d))) & G((X(b & c) -> ((a & (!d)) | X(a & (!d)))))) & G((((a & (!d)) & (b & c)) -> X((b & c) -> (a & (!d))))))) & G(((a & (!d)) -> ((b & c) | X(b & c)))))",
         "kept": false,
         "votes": {
           "google/gemini-4-argon": "not_reasonable",
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
         "reading": "R3",
-        "formula": "((b & c) -> (a & (!d))) & (G((((!(a & (!d))) | (b & c)) -> (X((b & c) -> (a & (!d))))) & (((a & (!d)) & (!(b & c))) -> (X(((b & c) & (!(a & (!d)))) -> (X((b & c) -> (a & (!d)))))))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R4",
-        "formula": "!(b && c) && !(!(a && !d && c) && X(b && c)) && !X((b && c) U ((b && c) && !(a && !d && c) && X(b && c))) && G(!(!(a && !d && c) && (X(!(a && !d && c) && X(b && c)) || X X ((b && c) U ((b && c) && !(a && !d && c) && X(b && c))))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R5",
         "formula": "!(b && c) && !(!(a && !d) && X(b && c)) && !X((b && c) U ((b && c) && !(a && !d) && X(b && c))) && G(!(!(a && !d) && (X(!(a && !d) && X(b && c)) || X X ((b && c) U ((b && c) && !(a && !d) && X(b && c))))))",
         "kept": true,
         "votes": {
@@ -1336,7 +1264,43 @@
         "origin": "old key"
       },
       {
+        "reading": "R4",
+        "formula": "((b & c) -> (a & (!d))) & (G((((!(a & (!d))) | (b & c)) -> (X((b & c) -> (a & (!d))))) & (((a & (!d)) & (!(b & c))) -> (X(((b & c) & (!(a & (!d)))) -> (X((b & c) -> (a & (!d)))))))))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "failed",
+        "origin": "new"
+      },
+      {
+        "reading": "R5",
+        "formula": "!(b && c) && !(!(a && !d && c) && X(b && c)) && !X((b && c) U ((b && c) && !(a && !d && c) && X(b && c))) && G(!(!(a && !d && c) && (X(!(a && !d && c) && X(b && c)) || X X ((b && c) U ((b && c) && !(a && !d && c) && X(b && c))))))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "old key"
+      },
+      {
         "reading": "R6",
+        "formula": "!((b && c) U ((b && c) && !(a && !d && c))) && G(!(!(a && !d && c) && X((b && c) U ((b && c) && !(a && !d && c)))))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "old key"
+      },
+      {
+        "reading": "R7",
         "formula": "!((b && c) U ((b && c) && !(a && !d))) && G(!(!(a && !d) && X((b && c) U ((b && c) && !(a && !d)))))",
         "kept": true,
         "votes": {
@@ -1348,28 +1312,16 @@
         "origin": "old key"
       },
       {
-        "reading": "R7",
-        "formula": "((((((b & c) -> (a & (!d))) & G((X(b & c) -> ((a & (!d)) | X(a & (!d)))))) & G((((a & (!d)) & (b & c)) -> X((b & c) -> (a & (!d))))))) & G(((a & (!d)) -> ((b & c) | X(b & c)))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
         "reading": "R8",
-        "formula": "!((b && c) U ((b && c) && !(a && !d && c))) && G(!(!(a && !d && c) && X((b && c) U ((b && c) && !(a && !d && c)))))",
+        "formula": "(!(b & c)) & (G(((b & c) -> (!(X(b & c)) & !(X(X(b & c))))) & ((!(a & (!d))) -> (X((!(a & (!d))) -> (X(!(b & c)))))) & ((!(a & (!d))) -> (X((b & c) -> (X((!(a & (!d))) -> (X(!(b & c)))))))) & (((b & c) & (!(a & (!d)))) -> (X((a & (!d)) -> (X((b & c) -> (X((!(a & (!d))) -> (X(!(b & c))))))))))))",
         "kept": false,
         "votes": {
           "google/gemini-4-argon": "not_reasonable",
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
-        "origin": "old key"
+        "matches_meaning": "not checked",
+        "origin": "new"
       }
     ]
   },
@@ -1391,6 +1343,18 @@
       },
       {
         "reading": "R2",
+        "formula": "G(a -> X(b & !c))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "new"
+      },
+      {
+        "reading": "R3",
         "formula": "(G (a -> (X (!c U (b & !c)))))",
         "kept": true,
         "votes": {
@@ -1400,18 +1364,6 @@
         },
         "matches_meaning": "meta/muse-spark-1.3",
         "origin": "old key"
-      },
-      {
-        "reading": "R3",
-        "formula": "G(a -> X(b & !c))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
       }
     ]
   },
@@ -1421,12 +1373,12 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "(G (a -> (F (G b))))",
+        "formula": "G (a -> X (G b))",
         "kept": true,
         "votes": {
           "google/gemini-4-argon": "reasonable",
           "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
+          "deepseek/deepseek-v4-pro": "not_reasonable"
         },
         "matches_meaning": "deepseek/deepseek-v4-pro",
         "origin": "old key"
@@ -1445,12 +1397,12 @@
       },
       {
         "reading": "R3",
-        "formula": "G (a -> X (G b))",
+        "formula": "(G (a -> (F (G b))))",
         "kept": true,
         "votes": {
           "google/gemini-4-argon": "reasonable",
           "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
+          "deepseek/deepseek-v4-pro": "reasonable"
         },
         "matches_meaning": "deepseek/deepseek-v4-pro",
         "origin": "old key"
@@ -1463,6 +1415,18 @@
     "readings": [
       {
         "reading": "R1",
+        "formula": "G(a -> ((b W d) | (c W d)))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "failed",
+        "origin": "old key"
+      },
+      {
+        "reading": "R2",
         "formula": "a -> ((b | c) W d)",
         "kept": false,
         "votes": {
@@ -1470,19 +1434,7 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R2",
-        "formula": "a -> ((b W d) | (c W d))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
@@ -1499,15 +1451,15 @@
       },
       {
         "reading": "R4",
-        "formula": "G(a -> ((b W d) | (c W d)))",
+        "formula": "a -> ((b W d) | (c W d))",
         "kept": false,
         "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
-        "origin": "old key"
+        "matches_meaning": "not checked",
+        "origin": "new"
       }
     ]
   },
@@ -1517,15 +1469,15 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "((!p && !r) W (r || (s && !p && !r && X((!p && !r && !z) W (r || (t && !p && !r)))))) && G(r -> X((!p && !r) W (r || (s && !p && !r && X((!p && !r && !z) W (r || (t && !p && !r)))))))",
+        "formula": "G( (p && !r) -> ( F( s && X(!z U t) ) ) ) && G( (p && !r) -> ( !(p && !r) U t ) ) && G( !(p && !r && s) )",
         "kept": false,
         "votes": {
           "google/gemini-4-argon": "not_reasonable",
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
-        "origin": "old key"
+        "matches_meaning": "not checked",
+        "origin": "new"
       },
       {
         "reading": "R2",
@@ -1541,18 +1493,6 @@
       },
       {
         "reading": "R3",
-        "formula": "G( (p && !r) -> ( F( s && X(!z U t) ) ) ) && G( (p && !r) -> ( !(p && !r) U t ) ) && G( !(p && !r && s) )",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R4",
         "formula": "(!p && !r) W (r || (s && !p && !r && X((!p && !r && !z) W (r || (t && !p && !r)))))",
         "kept": true,
         "votes": {
@@ -1564,7 +1504,7 @@
         "origin": "old key"
       },
       {
-        "reading": "R5",
+        "reading": "R4",
         "formula": "((!p && !r) W (r || (s && !p && !r && (t || X((!p && !r && !z) W (r || (t && !p && !r))))))) && G(r -> X((!p && !r) W (r || (s && !p && !r && (t || X((!p && !r && !z) W (r || (t && !p && !r))))))))",
         "kept": false,
         "votes": {
@@ -1572,7 +1512,19 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
+        "origin": "old key"
+      },
+      {
+        "reading": "R5",
+        "formula": "((!p && !r) W (r || (s && !p && !r && X((!p && !r && !z) W (r || (t && !p && !r)))))) && G(r -> X((!p && !r) W (r || (s && !p && !r && X((!p && !r && !z) W (r || (t && !p && !r)))))))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
         "origin": "old key"
       }
     ]
@@ -1583,18 +1535,6 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "G (c -> (b R a))",
-        "kept": true,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": "meta/muse-spark-1.3",
-        "origin": "new"
-      },
-      {
-        "reading": "R2",
         "formula": "(G (c -> (a U b)))",
         "kept": true,
         "votes": {
@@ -1606,7 +1546,7 @@
         "origin": "old key"
       },
       {
-        "reading": "R3",
+        "reading": "R2",
         "formula": "G (c -> (b M a))",
         "kept": true,
         "votes": {
@@ -1618,7 +1558,7 @@
         "origin": "new"
       },
       {
-        "reading": "R4",
+        "reading": "R3",
         "formula": "G((c -> (a W b)))",
         "kept": true,
         "votes": {
@@ -1628,6 +1568,18 @@
         },
         "matches_meaning": "meta/muse-spark-1.3",
         "origin": "old key"
+      },
+      {
+        "reading": "R4",
+        "formula": "G (c -> (b R a))",
+        "kept": true,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "meta/muse-spark-1.3",
+        "origin": "new"
       }
     ]
   },
@@ -1637,6 +1589,18 @@
     "readings": [
       {
         "reading": "R1",
+        "formula": "G((c -> (!(a & b))))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "old key"
+      },
+      {
+        "reading": "R2",
         "formula": "(G (c -> ((! a) & (! b))))",
         "kept": true,
         "votes": {
@@ -1645,18 +1609,6 @@
           "deepseek/deepseek-v4-pro": "reasonable"
         },
         "matches_meaning": "deepseek/deepseek-v4-pro",
-        "origin": "old key"
-      },
-      {
-        "reading": "R2",
-        "formula": "G((c -> (!(a & b))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
         "origin": "old key"
       }
     ]
@@ -1667,54 +1619,6 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "((a & c) U b)",
-        "kept": true,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": "meta/muse-spark-1.3",
-        "origin": "old key"
-      },
-      {
-        "reading": "R2",
-        "formula": "(a & c) W b",
-        "kept": true,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": "meta/muse-spark-1.3",
-        "origin": "old key"
-      },
-      {
-        "reading": "R3",
-        "formula": "(G a) & (c U b)",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R4",
-        "formula": "G((a & c) W b)",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R5",
         "formula": "(G a) & (c W b)",
         "kept": false,
         "votes": {
@@ -1722,11 +1626,23 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
-        "reading": "R6",
+        "reading": "R2",
+        "formula": "G((a & c) U b)",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "new"
+      },
+      {
+        "reading": "R3",
         "formula": "b M (a & c)",
         "kept": true,
         "votes": {
@@ -1738,19 +1654,31 @@
         "origin": "new"
       },
       {
-        "reading": "R7",
-        "formula": "G((a & c) U b)",
-        "kept": false,
+        "reading": "R4",
+        "formula": "(a & c) W b",
+        "kept": true,
         "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
         },
-        "matches_meaning": null,
-        "origin": "new"
+        "matches_meaning": "meta/muse-spark-1.3",
+        "origin": "old key"
       },
       {
-        "reading": "R8",
+        "reading": "R5",
+        "formula": "((a & c) U b)",
+        "kept": true,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "meta/muse-spark-1.3",
+        "origin": "old key"
+      },
+      {
+        "reading": "R6",
         "formula": "b R (a & c)",
         "kept": true,
         "votes": {
@@ -1759,6 +1687,30 @@
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
         "matches_meaning": "meta/muse-spark-1.3",
+        "origin": "new"
+      },
+      {
+        "reading": "R7",
+        "formula": "G((a & c) W b)",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "new"
+      },
+      {
+        "reading": "R8",
+        "formula": "(G a) & (c U b)",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
         "origin": "new"
       }
     ]
@@ -1769,30 +1721,6 @@
     "readings": [
       {
         "reading": "R1",
-        "formula": "G((!a & !b) -> c)",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "not_reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R2",
-        "formula": "(F (c & (! (a & b))))",
-        "kept": false,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "not_reasonable",
-          "deepseek/deepseek-v4-pro": "not_reasonable"
-        },
-        "matches_meaning": null,
-        "origin": "old key"
-      },
-      {
-        "reading": "R3",
         "formula": "G(!(a & b) -> c)",
         "kept": false,
         "votes": {
@@ -1800,8 +1728,32 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
+      },
+      {
+        "reading": "R2",
+        "formula": "G (c -> (!(a & b)))",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "not_reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "new"
+      },
+      {
+        "reading": "R3",
+        "formula": "F(c & !a & !b)",
+        "kept": true,
+        "votes": {
+          "google/gemini-4-argon": "reasonable",
+          "meta/muse-spark-1.3": "reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "google/gemini-4-argon",
+        "origin": "old key"
       },
       {
         "reading": "R4",
@@ -1812,31 +1764,31 @@
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
+        "matches_meaning": "not checked",
         "origin": "new"
       },
       {
         "reading": "R5",
-        "formula": "G (c -> (!(a & b)))",
+        "formula": "G((!a & !b) -> c)",
+        "kept": false,
+        "votes": {
+          "google/gemini-4-argon": "not_reasonable",
+          "meta/muse-spark-1.3": "not_reasonable",
+          "deepseek/deepseek-v4-pro": "reasonable"
+        },
+        "matches_meaning": "not checked",
+        "origin": "new"
+      },
+      {
+        "reading": "R6",
+        "formula": "(F (c & (! (a & b))))",
         "kept": false,
         "votes": {
           "google/gemini-4-argon": "reasonable",
           "meta/muse-spark-1.3": "not_reasonable",
           "deepseek/deepseek-v4-pro": "not_reasonable"
         },
-        "matches_meaning": null,
-        "origin": "new"
-      },
-      {
-        "reading": "R6",
-        "formula": "F(c & !a & !b)",
-        "kept": true,
-        "votes": {
-          "google/gemini-4-argon": "reasonable",
-          "meta/muse-spark-1.3": "reasonable",
-          "deepseek/deepseek-v4-pro": "reasonable"
-        },
-        "matches_meaning": "google/gemini-4-argon",
+        "matches_meaning": "not checked",
         "origin": "old key"
       }
     ]
