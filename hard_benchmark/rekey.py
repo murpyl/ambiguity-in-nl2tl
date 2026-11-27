@@ -48,12 +48,20 @@ class Cache:
         self.normal = BatchCache(OUT, transport, SETTINGS, model_max_tokens=MODEL_MAX_TOKENS)
         self.long = BatchCache(OUT, transport, SETTINGS, model_max_tokens={j: LONG_MAX_TOKENS for j in JUDGES})
 
-    def truncated_before(self, stage, model, messages):
-        settings = {**SETTINGS, "max_tokens": MODEL_MAX_TOKENS.get(model, SETTINGS["max_tokens"])}
+    @staticmethod
+    def directory(stage, model, messages, max_tokens):
+        settings = {**SETTINGS, "max_tokens": max_tokens}
         identity = {"cache_version": 1, "stage": stage, "model": model, "messages": messages, "settings": settings}
-        attempts = OUT / "requests" / request_directory_name(identity) / "attempts.json"
+        return OUT / "requests" / request_directory_name(identity)
+
+    def truncated_before(self, stage, model, messages):
+        attempts = self.directory(stage, model, messages, MODEL_MAX_TOKENS.get(model, SETTINGS["max_tokens"])) / "attempts.json"
         return attempts.exists() and any(a.get("category") == "output_truncated"
                                          for a in json.loads(attempts.read_text()))
+
+    def cached(self, stage, model, messages):
+        limit = LONG_MAX_TOKENS if self.truncated_before(stage, model, messages) else MODEL_MAX_TOKENS.get(model, SETTINGS["max_tokens"])
+        return (self.directory(stage, model, messages, limit) / "success.json").exists()
 
     def request(self, stage, model, messages, check):
         if self.truncated_before(stage, model, messages):
@@ -249,14 +257,19 @@ def _run_stages(items, rng, cache, paid, batches, pool):
         def check(content):
             return {k: interpretations(r) for k, r in
                     ids_match(content["samples"], "item_id", [i["key"] for i in batch]).items()}
-        return judge, cache.request("discover", judge, discover_messages(batch), check)
+        messages = discover_messages(batch)
+        if not paid and not cache.cached("discover", judge, messages):
+            return judge, None
+        return judge, cache.request("discover", judge, messages, check)
     found = {i["key"]: {} for i in items}
     jobs = [pool.submit(discover, j, b) for j in JUDGES for b in batches]
+    missing = 0
     for job in jobs:
         judge, result = job.result()
-        for key, readings in result.items():
+        missing += result is None
+        for key, readings in (result or {}).items():
             found[key][judge] = readings
-    print(f"discover done: {len(jobs)} calls", flush=True)
+    print(f"discover done: {len(jobs)} calls" + (f", {missing} not cached (plan counts omit them)" if missing else ""), flush=True)
     records = [dict(item, groups=group(item, found[item["key"]])) for item in items]
     candidates = sum(len(r["groups"]) for r in records)
     print(f"merge done: {candidates} candidates in {len(records)} items", flush=True)
