@@ -1,0 +1,30 @@
+{"id":"t0031","formula":"((!a) && (!s) && G(r -> (X((!c) U (c && X(a || (s && p)))) && (w || X(((!c) U (l && p)) && ((!c) U (b && p)))))))"}
+{"id":"t0032","formula":"G(a -> X(F(b && X(F(c))))))"}
+{"id":"t0033","formula":"((!f) && G(X(f) <-> (h && X(h))))"}
+{"id":"t0034","formula":"((!a) && (!s) && G(r -> (X((!c) U (c && X(p && (a || s)))) && (w || X(((!c) U (l && p)) && ((!c) U (b && p)))))))"}
+{"id":"t0035","formula":"F(G(a -> b))"}
+{"id":"t0036","formula":"(((!c) U (a && (!c))) && ((!c) U (b && (!c))))"}
+{"id":"t0037","formula":"G((h -> (X(F(a || x)) && (l -> X((!b) W (a || x))) && X((l -> X((!b) W (a || x))) W (a || x)))) && (l -> X(F(b))))"}
+{"id":"t0038","formula":"(a U G(b))"}
+{"id":"t0039","formula":"(((!a) && (!l) && (!b)) W (a && (!l) && (!b) && X(F(c) && ((!c) U (l && (p || q) && (!h) && (!k))) && ((!c) U (b && (p || q) && (!h) && (!k))))))"}
+{"id":"t0040","formula":"(a U (b || c))"}
+{"id":"t0041","formula":"(a W (a && b))"}
+{"id":"t0042","formula":"G((r && w) -> ((p -> X(k)) && ((!p) -> (X(k) || X(X(k)))) && (X(r && w) -> X(X(s))) && (((!p) && X(!k) && X(X(r && w))) -> X(X(X(s))))))"}
+{"id":"t0043","formula":"G((h && X(h)) -> X(f))"}
+{"id":"t0044","formula":"G(a -> ((b || c) W d))"}
+{"id":"t0045","formula":"X(a -> b)"}
+{"id":"t0046","formula":"G(r -> (a || (p && X((a || x) || X(a || x))) || ((!p) && X(h U ((a || x) || ((!h) && X(h U (a || x))))))))"}
+{"id":"t0047","formula":"G(a -> X(G(!b)))"}
+{"id":"t0048","formula":"F(c && (!a) && (!b))"}
+{"id":"t0049","formula":"(F(c) -> (((!c) U a) && ((!c) U b)))"}
+{"id":"t0050","formula":"(a -> X(F(b)))"}
+{"id":"t0051","formula":"G(F((!a) && (!b)))"}
+{"id":"t0052","formula":"(a && b && X(a && b))"}
+{"id":"t0053","formula":"G(F((!a) && (!b)))"}
+{"id":"t0054","formula":"G(a -> ((b || c) W d))"}
+{"id":"t0055","formula":"((!s) W (s && ((p && !n) -> X((!p || n) W (t || (p && !n && X((!p || n) W (t || (p && !n && f))))))) && ((!p || n) -> X((!p || n) W (t || (p && !n && X((!p || n) W (t || (p && !n && X((!p || n) W (t || (p && !n && f))))))))))))"}
+{"id":"t0056","formula":"G(r -> X((!g) W (g && (c W d))))"}
+{"id":"t0057","formula":"G(X(a -> b))"}
+{"id":"t0058","formula":"(a W (b && c))"}
+{"id":"t0059","formula":"((a -> s) && ((!s) -> X(a -> s)) && G((s -> a) && (r -> (a -> s)) && (s -> X(r || ((!s) && X(r || (!s))))) && ((r && (!s)) -> X(a -> s)) && (((!s) && X(!s)) -> X(X(a -> s))) && (s -> (p || q))))"}
+{"id":"t0060","formula":"(F(a && X(a)) && F(b && X(b)))"}

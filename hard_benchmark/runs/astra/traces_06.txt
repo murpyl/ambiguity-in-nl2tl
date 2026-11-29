@@ -1,0 +1,6 @@
+{"id":"q0201","answer":"yes"}
+{"id":"q0202","answer":"depends"}
+{"id":"q0203","answer":"yes"}
+{"id":"q0204","answer":"yes"}
+{"id":"q0205","answer":"depends"}
+{"id":"q0206","answer":"yes"}
