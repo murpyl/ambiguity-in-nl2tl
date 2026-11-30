@@ -248,6 +248,8 @@ def step(items):
         for n in range(0, len(entries), BATCH):
             part = entries[n:n + BATCH]
             name = f"{stage}_{part[0][0].split('_')[0]}.txt"  # replies() reads the stage from the file name
+            while (CREATED / "replies" / creator / name).exists():  # a retry must not overwrite an earlier reply
+                name = name[:-4] + "_again.txt"
             (CREATED / "prompts" / creator / name).write_text(prompt + "\n" + "\n".join(e for _, e in part) + "\n")
             files += 1
     print(f"{len(done)} of {len(items)} items done, {len(dropped)} dropped {dropped}, "
