@@ -27,7 +27,7 @@ from hard_benchmark.benchmark import HERE, aut, neg, relation
 from hard_benchmark.rekey import DISCOVER_BATCH, JUDGES, SYNTAX, valid
 from ltl import parse
 
-CREATORS = ("fable", "astra")  # Devin Desktop subagents fable-translator and astra-translator
+CREATORS = ("fable", "astra")  # Devin Desktop subagents fable-creator and astra-creator
 PER_COMBO = 4
 ATTEMPTS = 3
 BATCH = 5
