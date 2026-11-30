@@ -165,7 +165,7 @@ def sentence_messages(item, readings):
 def readings_shape(content):
     rows = content["readings"]
     for r in rows:
-        if not isinstance(r.get("ltl"), str) or not isinstance(r.get("resolves"), dict):
+        if not isinstance(r, dict) or not isinstance(r.get("ltl"), str) or not isinstance(r.get("resolves"), dict):
             raise ValueError("readings need ltl text and a resolves object")
     return [dict(ltl=r["ltl"], resolves=r["resolves"]) for r in rows]
 
