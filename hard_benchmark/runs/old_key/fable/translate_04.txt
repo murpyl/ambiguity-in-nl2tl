@@ -1,0 +1,30 @@
+{"id": "t0091", "formula": "(!l && !b) && G(r -> X((F c) && ((!c U (l && p && !c && X(!c U (b && p && g)))) || (!c U (l && q && !c && X(!c U (b && q && g)))))))"}
+{"id": "t0092", "formula": "F(a && b)"}
+{"id": "t0093", "formula": "G(c -> (a W b))"}
+{"id": "t0094", "formula": "(F c) -> (((!r || b) U ((!r || b) && c)) || (!c U (r && !b && (!c U (a && l && (c || X((!r || b) U ((!r || b) && c))))))))"}
+{"id": "t0095", "formula": "G(a -> ((b U d) || (c U d)))"}
+{"id": "t0096", "formula": "a -> F b"}
+{"id": "t0097", "formula": "G F(a && b && X(a && b))"}
+{"id": "t0098", "formula": "G(a -> X(!c U (b && !c)))"}
+{"id": "t0099", "formula": "a W (a && (b || c))"}
+{"id": "t0100", "formula": "(F a) && (F b)"}
+{"id": "t0101", "formula": "a -> F b"}
+{"id": "t0102", "formula": "(a && c) W (a && b && c)"}
+{"id": "t0103", "formula": "(!a && !s) && G(r -> (X(!c U (c && X(a || (s && p)))) && (w || X((!c U (l && p)) && (!c U (b && p))))))"}
+{"id": "t0104", "formula": "G(a -> (!c U (b && !c)))"}
+{"id": "t0105", "formula": "G(a -> ((b U d) || (c U d)))"}
+{"id": "t0106", "formula": "G(c -> X F(a && b))"}
+{"id": "t0107", "formula": "a U (b && c)"}
+{"id": "t0108", "formula": "G((q && !r) -> (((p && !m) -> X F s) W r))"}
+{"id": "t0109", "formula": "F(a && F b)"}
+{"id": "t0110", "formula": "a W (a && b)"}
+{"id": "t0111", "formula": "G(a -> F(b && X F c))"}
+{"id": "t0112", "formula": "G(c -> (a W (a && b)))"}
+{"id": "t0113", "formula": "F G(!a && !b)"}
+{"id": "t0114", "formula": "G((r && !p) -> (a || (h && X(h U (a || x || (!h && X(h U (a || x)))))) || (!h && X(h U (a || x))))) && G((r && p) -> (a || X(a || x)))"}
+{"id": "t0115", "formula": "G(!(p && q)) && G((j && !c) -> (o || (l && X((p || q) W f))))"}
+{"id": "t0116", "formula": "(a && c) W b"}
+{"id": "t0117", "formula": "(!a && !s) && G(r -> (X(!c U (c && X F(p && (a || s)))) && (w || X((!c U (l && p)) && (!c U (b && p))))))"}
+{"id": "t0118", "formula": "(F c) -> (((!r || b) U ((!r || b) && c)) || (!c U (r && !b && (!c U (a && l && (c || X((!r || b) U ((!r || b) && c))))))))"}
+{"id": "t0119", "formula": "a U b"}
+{"id": "t0120", "formula": "(a && b) && X(a && b)"}

@@ -1,0 +1,15 @@
+{"id": "e0001", "formulas": ["((u -> !o) W (s && !e)) && G((s && !e && v) -> ((u -> o) && X((u -> o) W (s && !e)))) && G((s && !e && !v) -> ((u -> !o) && X((u -> !o) W (s && !e))))", "((u -> !o) W (s && !e)) && G(u -> X((u -> !o) W (s && !e))) && G((s && !e && v) -> ((u -> o) && X((!u) W ((u && o) || (s && !e))))) && G((s && !e && !v) -> ((u -> !o) && X((!u) W ((u && !o) || (s && !e)))))"]}
+{"id": "e0002", "formulas": ["F G (a -> b)", "G (a -> F b)"]}
+{"id": "e0003", "formulas": ["G (a -> b)", "G (a -> F b)"]}
+{"id": "e0004", "formulas": ["G F (a && X b)", "G F (a && F b)"]}
+{"id": "e0005", "formulas": ["G ((q && !r) -> (((p && !m) -> X F s) W (r && !q)))"]}
+{"id": "e0006", "formulas": ["(!a && !b) U c", "(!(a && b)) U c"]}
+{"id": "e0007", "formulas": ["!((b && c) U (b && c && !(a && !d))) && G((!(a && !d)) -> X(!((b && c) U (b && c && !(a && !d)))))", "!(b && c) && !((X (b && c)) U (!(a && !d) && X (b && c))) && G((!(a && !d)) -> X(!((X (b && c)) U (!(a && !d) && X (b && c)))))"]}
+{"id": "e0008", "formulas": ["G (c -> X (a U b))", "G (c -> X (a W b))"]}
+{"id": "e0009", "formulas": ["((!e) W (a && !e)) && G(e -> ((p || q) && g && !h)) && ((!a) W (a && X F c))", "((!e) W (a && !e)) && ((!a) W (a && X F c && X G (e <-> ((p || q) && g && !h))))"]}
+{"id": "e0010", "formulas": ["((!a) W (r && !a)) && ((!r) W (r && X((((!(l && g)) && !d) U ((l && g) && (d || X((!(l && g)) U (d && !(l && g)))))) && ((!c && !d) U (c && p && !d && X((!d) U a))))))", "((!a) W (r && !a)) && ((!r) W (r && X((((!(l && g)) && !d) U ((l && g) && (d || X((!(l && g)) U (d && !(l && g)))))) && ((!(c && p) && !d) U (c && p && !d && X((!d) U a))))))"]}
+{"id": "e0011", "formulas": ["(!p) W (r || (s && !p && X((!z && !p) U (t && !p))))", "(!p) W (r || (s && !p && (t || X((!z && !p) U (t && !p)))))"]}
+{"id": "e0012", "formulas": ["a && b && X (a && b)"]}
+{"id": "e0013", "formulas": ["G((s && !t) -> F(a && X(a U c))) && G(a -> (!b && !l)) && !k && G(c <-> X k)", "G((s && !t) -> F(a && X(a U c))) && G(a -> (!b && !l)) && !k && G(c -> X k)"]}
+{"id": "e0014", "formulas": ["G (c -> (F a && F b))", "G (c -> F (a && b))", "G (c -> F (a && F b))"]}
+{"id": "e0015", "formulas": ["F (a && b && X (a && b))", "F (a && X a) && F (b && X b)"]}

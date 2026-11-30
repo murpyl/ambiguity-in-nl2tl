@@ -1,7 +1,7 @@
 [
   {
     "id": "q0001",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0002",
@@ -9,7 +9,7 @@
   },
   {
     "id": "q0003",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0004",
@@ -21,11 +21,11 @@
   },
   {
     "id": "q0006",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0007",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0008",
@@ -33,7 +33,7 @@
   },
   {
     "id": "q0009",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0010",
@@ -41,19 +41,19 @@
   },
   {
     "id": "q0011",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0012",
-    "answer": "yes"
-  },
-  {
-    "id": "q0013",
     "answer": "no"
   },
   {
+    "id": "q0013",
+    "answer": "yes"
+  },
+  {
     "id": "q0014",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0015",
@@ -77,23 +77,23 @@
   },
   {
     "id": "q0020",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0021",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0022",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0023",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0024",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0025",
@@ -101,31 +101,31 @@
   },
   {
     "id": "q0026",
-    "answer": "depends"
-  },
-  {
-    "id": "q0027",
-    "answer": "yes"
-  },
-  {
-    "id": "q0028",
-    "answer": "yes"
-  },
-  {
-    "id": "q0029",
-    "answer": "yes"
-  },
-  {
-    "id": "q0030",
-    "answer": "yes"
-  },
-  {
-    "id": "q0031",
     "answer": "no"
   },
   {
-    "id": "q0032",
+    "id": "q0027",
+    "answer": "no"
+  },
+  {
+    "id": "q0028",
     "answer": "depends"
+  },
+  {
+    "id": "q0029",
+    "answer": "no"
+  },
+  {
+    "id": "q0030",
+    "answer": "depends"
+  },
+  {
+    "id": "q0031",
+    "answer": "yes"
+  },
+  {
+    "id": "q0032",
+    "answer": "yes"
   },
   {
     "id": "q0033",
@@ -141,7 +141,7 @@
   },
   {
     "id": "q0036",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0037",
@@ -149,7 +149,7 @@
   },
   {
     "id": "q0038",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0039",
@@ -157,7 +157,7 @@
   },
   {
     "id": "q0040",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0041",
@@ -165,15 +165,15 @@
   },
   {
     "id": "q0042",
-    "answer": "no"
-  },
-  {
-    "id": "q0043",
     "answer": "depends"
   },
   {
-    "id": "q0044",
+    "id": "q0043",
     "answer": "yes"
+  },
+  {
+    "id": "q0044",
+    "answer": "no"
   },
   {
     "id": "q0045",
@@ -181,7 +181,7 @@
   },
   {
     "id": "q0046",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0047",
@@ -189,7 +189,7 @@
   },
   {
     "id": "q0048",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0049",
@@ -201,7 +201,7 @@
   },
   {
     "id": "q0051",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0052",
@@ -209,7 +209,7 @@
   },
   {
     "id": "q0053",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0054",
@@ -217,15 +217,15 @@
   },
   {
     "id": "q0055",
-    "answer": "depends"
-  },
-  {
-    "id": "q0056",
     "answer": "no"
   },
   {
-    "id": "q0057",
+    "id": "q0056",
     "answer": "yes"
+  },
+  {
+    "id": "q0057",
+    "answer": "depends"
   },
   {
     "id": "q0058",
@@ -233,23 +233,23 @@
   },
   {
     "id": "q0059",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0060",
-    "answer": "yes"
-  },
-  {
-    "id": "q0061",
-    "answer": "no"
-  },
-  {
-    "id": "q0062",
     "answer": "depends"
   },
   {
+    "id": "q0061",
+    "answer": "yes"
+  },
+  {
+    "id": "q0062",
+    "answer": "yes"
+  },
+  {
     "id": "q0063",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0064",
@@ -257,7 +257,7 @@
   },
   {
     "id": "q0065",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0066",
@@ -265,15 +265,15 @@
   },
   {
     "id": "q0067",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0068",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0069",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0070",
@@ -281,15 +281,15 @@
   },
   {
     "id": "q0071",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0072",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0073",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0074",
@@ -297,31 +297,31 @@
   },
   {
     "id": "q0075",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0076",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0077",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0078",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0079",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0080",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0081",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0082",
@@ -329,7 +329,7 @@
   },
   {
     "id": "q0083",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0084",
@@ -337,19 +337,19 @@
   },
   {
     "id": "q0085",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0086",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0087",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0088",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0089",
@@ -361,7 +361,7 @@
   },
   {
     "id": "q0091",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0092",
@@ -369,19 +369,19 @@
   },
   {
     "id": "q0093",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0094",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0095",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0096",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0097",
@@ -389,7 +389,7 @@
   },
   {
     "id": "q0098",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0099",
@@ -397,7 +397,7 @@
   },
   {
     "id": "q0100",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0101",
@@ -417,31 +417,31 @@
   },
   {
     "id": "q0105",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0106",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0107",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0108",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0109",
-    "answer": "no"
-  },
-  {
-    "id": "q0110",
     "answer": "depends"
   },
   {
-    "id": "q0111",
+    "id": "q0110",
     "answer": "no"
+  },
+  {
+    "id": "q0111",
+    "answer": "depends"
   },
   {
     "id": "q0112",
@@ -449,23 +449,23 @@
   },
   {
     "id": "q0113",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0114",
-    "answer": "no"
-  },
-  {
-    "id": "q0115",
     "answer": "depends"
   },
   {
-    "id": "q0116",
+    "id": "q0115",
     "answer": "yes"
   },
   {
+    "id": "q0116",
+    "answer": "depends"
+  },
+  {
     "id": "q0117",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0118",
@@ -473,11 +473,11 @@
   },
   {
     "id": "q0119",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0120",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0121",
@@ -485,7 +485,7 @@
   },
   {
     "id": "q0122",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0123",
@@ -493,7 +493,7 @@
   },
   {
     "id": "q0124",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0125",
@@ -501,7 +501,7 @@
   },
   {
     "id": "q0126",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0127",
@@ -513,11 +513,11 @@
   },
   {
     "id": "q0129",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0130",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0131",
@@ -533,23 +533,23 @@
   },
   {
     "id": "q0134",
-    "answer": "no"
-  },
-  {
-    "id": "q0135",
-    "answer": "yes"
-  },
-  {
-    "id": "q0136",
     "answer": "depends"
   },
   {
-    "id": "q0137",
+    "id": "q0135",
     "answer": "no"
   },
   {
+    "id": "q0136",
+    "answer": "yes"
+  },
+  {
+    "id": "q0137",
+    "answer": "depends"
+  },
+  {
     "id": "q0138",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0139",
@@ -557,11 +557,11 @@
   },
   {
     "id": "q0140",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0141",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0142",
@@ -573,15 +573,15 @@
   },
   {
     "id": "q0144",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0145",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0146",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0147",
@@ -589,7 +589,7 @@
   },
   {
     "id": "q0148",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0149",
@@ -597,39 +597,39 @@
   },
   {
     "id": "q0150",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0151",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0152",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0153",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0154",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0155",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0156",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0157",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0158",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0159",
@@ -637,11 +637,11 @@
   },
   {
     "id": "q0160",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0161",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0162",
@@ -649,7 +649,7 @@
   },
   {
     "id": "q0163",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0164",
@@ -657,31 +657,31 @@
   },
   {
     "id": "q0165",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0166",
-    "answer": "yes"
-  },
-  {
-    "id": "q0167",
-    "answer": "yes"
-  },
-  {
-    "id": "q0168",
-    "answer": "no"
-  },
-  {
-    "id": "q0169",
     "answer": "depends"
   },
   {
+    "id": "q0167",
+    "answer": "depends"
+  },
+  {
+    "id": "q0168",
+    "answer": "yes"
+  },
+  {
+    "id": "q0169",
+    "answer": "yes"
+  },
+  {
     "id": "q0170",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0171",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0172",
@@ -689,11 +689,11 @@
   },
   {
     "id": "q0173",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0174",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0175",
@@ -705,15 +705,15 @@
   },
   {
     "id": "q0177",
-    "answer": "no"
-  },
-  {
-    "id": "q0178",
     "answer": "depends"
   },
   {
-    "id": "q0179",
+    "id": "q0178",
     "answer": "no"
+  },
+  {
+    "id": "q0179",
+    "answer": "depends"
   },
   {
     "id": "q0180",
@@ -725,11 +725,11 @@
   },
   {
     "id": "q0182",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0183",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0184",
@@ -737,7 +737,7 @@
   },
   {
     "id": "q0185",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0186",
@@ -745,7 +745,7 @@
   },
   {
     "id": "q0187",
-    "answer": "yes"
+    "answer": "no"
   },
   {
     "id": "q0188",
@@ -761,15 +761,15 @@
   },
   {
     "id": "q0191",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0192",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0193",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0194",
@@ -781,7 +781,7 @@
   },
   {
     "id": "q0196",
-    "answer": "depends"
+    "answer": "no"
   },
   {
     "id": "q0197",
@@ -789,19 +789,19 @@
   },
   {
     "id": "q0198",
-    "answer": "no"
+    "answer": "depends"
   },
   {
     "id": "q0199",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0200",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0201",
-    "answer": "depends"
+    "answer": "yes"
   },
   {
     "id": "q0202",
@@ -809,7 +809,7 @@
   },
   {
     "id": "q0203",
-    "answer": "no"
+    "answer": "yes"
   },
   {
     "id": "q0204",
@@ -817,86 +817,10 @@
   },
   {
     "id": "q0205",
-    "answer": "yes"
+    "answer": "depends"
   },
   {
     "id": "q0206",
-    "answer": "yes"
-  },
-  {
-    "id": "q0207",
-    "answer": "depends"
-  },
-  {
-    "id": "q0208",
-    "answer": "yes"
-  },
-  {
-    "id": "q0209",
-    "answer": "depends"
-  },
-  {
-    "id": "q0210",
-    "answer": "no"
-  },
-  {
-    "id": "q0211",
-    "answer": "depends"
-  },
-  {
-    "id": "q0212",
-    "answer": "depends"
-  },
-  {
-    "id": "q0213",
-    "answer": "no"
-  },
-  {
-    "id": "q0214",
-    "answer": "yes"
-  },
-  {
-    "id": "q0215",
-    "answer": "no"
-  },
-  {
-    "id": "q0216",
-    "answer": "no"
-  },
-  {
-    "id": "q0217",
-    "answer": "yes"
-  },
-  {
-    "id": "q0218",
-    "answer": "depends"
-  },
-  {
-    "id": "q0219",
-    "answer": "yes"
-  },
-  {
-    "id": "q0220",
-    "answer": "depends"
-  },
-  {
-    "id": "q0221",
-    "answer": "yes"
-  },
-  {
-    "id": "q0222",
-    "answer": "depends"
-  },
-  {
-    "id": "q0223",
-    "answer": "no"
-  },
-  {
-    "id": "q0224",
-    "answer": "yes"
-  },
-  {
-    "id": "q0225",
     "answer": "yes"
   }
 ]
