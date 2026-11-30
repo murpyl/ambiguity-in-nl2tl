@@ -124,12 +124,15 @@ def load():
         if source == "created" and not (folder / "dataset.json").exists():
             continue
         data = json.loads((folder / "dataset.json").read_text())
+        # unified items name their creator in provenance.json, where Fable is "claude"
+        prov = json.loads((folder / "provenance.json").read_text()) if source == "unified" else {}
         for row in data.values():
             if row["kind"] != "ambiguous":
                 continue
             items.append(dict(item_id=f"{source}:{row['pair_id']}", source=source, family=row["family_id"],
                               propositions=row["propositions"], nl=row["nl"], old_golds=row["gold_formulas"],
-                              creator=row.get("creator")))
+                              creator=row.get("creator") or {"claude": "fable"}.get(
+                                  by := prov.get(row["pair_id"], {}).get("designed_by"), by)))
     for n, item in enumerate(items, 1):
         item["key"] = f"i{n:03}"
     return items
