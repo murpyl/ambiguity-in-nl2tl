@@ -121,7 +121,7 @@ Return only a JSON object with every id exactly once:
 def load():
     items = []
     for source, folder in SOURCES.items():
-        if not (folder / "dataset.json").exists():
+        if source == "created" and not (folder / "dataset.json").exists():
             continue
         data = json.loads((folder / "dataset.json").read_text())
         for row in data.values():
