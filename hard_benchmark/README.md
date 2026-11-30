@@ -68,8 +68,8 @@ PYTHONPATH=. python hard_benchmark/create.py plan   # this table, creator runs a
 PYTHONPATH=. python hard_benchmark/create.py step   # reads created/replies, writes the next created/prompts
 ```
 
-Run each `created/prompts/<creator>/<file>` with that creator's subagent (`fable-translator` or
-`astra-translator`), save the reply verbatim as `created/replies/<creator>/<file>`, and run `step` again. It
+Run each `created/prompts/<creator>/<file>` with that creator's subagent (`fable-creator` or
+`astra-creator`), save the reply verbatim as `created/replies/<creator>/<file>`, and run `step` again. It
 moves each item from formulas (up to 3 tries) to its sentence, and writes `created/dataset.json` when nothing is
 pending. Then `rekey.py run` (paid) judges the new items; old items resume from the cache.
 
