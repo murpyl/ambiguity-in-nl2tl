@@ -133,8 +133,9 @@ def design():
 
 def check(readings, props):
     """Reasons a set of planned readings is rejected (shape, then Spot); empty when the set is usable."""
-    if not isinstance(readings, list) or not all(isinstance(r, dict) and isinstance(r.get("ltl"), str) for r in readings):
-        return ['"readings" must be a list of objects with "ltl" text']
+    if not isinstance(readings, list) or not all(isinstance(r, dict) and isinstance(r.get("ltl"), str)
+                                                 and isinstance(r.get("resolves"), dict) and r["resolves"] for r in readings):
+        return ['"readings" must be a list of objects with "ltl" text and a non-empty "resolves" object']
     formulas = [r["ltl"] for r in readings]
     if not 2 <= len(formulas) <= 3:
         return ["give 2 or 3 readings"]
