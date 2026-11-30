@@ -82,7 +82,8 @@ class Offline:
 
 
 OUT = HERE / "rekey"
-SOURCES = {"unified": ROOT / "candidate_screening/merged/unified", "retained": ROOT / "retained_translations"}
+SOURCES = {"unified": ROOT / "candidate_screening/merged/unified", "retained": ROOT / "retained_translations",
+           "created": HERE / "created"}  # created: new formula-first items from create.py, absent until it runs
 SYNTAX = DISCOVERY_PROMPT[DISCOVERY_PROMPT.index("Use standard LTL"):DISCOVERY_PROMPT.index("Return only")]
 TRACE_FORMAT = ("A trace lists, for each step, the propositions that are true; all others are false. "
                 "The bracketed steps after 'then repeat forever' repeat in a loop forever.")
@@ -120,12 +121,18 @@ Return only a JSON object with every id exactly once:
 def load():
     items = []
     for source, folder in SOURCES.items():
+        if source == "created" and not (folder / "dataset.json").exists():
+            continue
         data = json.loads((folder / "dataset.json").read_text())
+        # unified items name their creator in provenance.json, where Fable is "claude"
+        prov = json.loads((folder / "provenance.json").read_text()) if source == "unified" else {}
         for row in data.values():
             if row["kind"] != "ambiguous":
                 continue
             items.append(dict(item_id=f"{source}:{row['pair_id']}", source=source, family=row["family_id"],
-                              propositions=row["propositions"], nl=row["nl"], old_golds=row["gold_formulas"]))
+                              propositions=row["propositions"], nl=row["nl"], old_golds=row["gold_formulas"],
+                              creator=row.get("creator") or {"claude": "fable"}.get(
+                                  by := prov.get(row["pair_id"], {}).get("designed_by"), by)))
     for n, item in enumerate(items, 1):
         item["key"] = f"i{n:03}"
     return items
@@ -244,7 +251,9 @@ def validate_messages(item, groups, rng):
 def run(paid):
     items, rng = load(), random.Random(SEED)
     cache = Cache(OpenRouterTransport() if paid else Offline())
-    batches = [items[n:n + DISCOVER_BATCH] for n in range(0, len(items), DISCOVER_BATCH)]
+    batches = []
+    for part in ([i for i in items if i["source"] != "created"], [i for i in items if i["source"] == "created"]):
+        batches += [part[n:n + DISCOVER_BATCH] for n in range(0, len(part), DISCOVER_BATCH)]  # old batches stay cached
     pool = ThreadPoolExecutor(WORKERS)
     try:
         _run_stages(items, rng, cache, paid, batches, pool)
@@ -349,7 +358,7 @@ def write(records):
         if len(kept) < 2:
             dropped[rec["source"]] += 1
             continue
-        out.append(dict(item_id=rec["item_id"], source=rec["source"], family=rec["family"],
+        out.append(dict(item_id=rec["item_id"], source=rec["source"], creator=rec["creator"], family=rec["family"],
                         propositions=rec["propositions"], nl=rec["nl"], golds=[g["formula"] for g in kept],
                         clears=rec["clears"], shortcut=None))
     (HERE / "rekeyed.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
