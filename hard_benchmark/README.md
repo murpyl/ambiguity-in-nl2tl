@@ -26,8 +26,9 @@ Every request and response is cached in `rekey/`, so reruns resume without new c
 ## New items (step B)
 
 [create.py](create.py) does steps 1-3 of `DATASET_PROCESS.md` for 40 new items with source `created`. Creators
-are `x-ai/grok-4.7`, `qwen/qwen4-max` and `moonshotai/kimi-k3.1-pro`, rotated per item; none is a judge, an
-evaluated model, or from either group's vendor. Each item's `creator` is kept in `rekeyed.json` and `items.json`.
+are `anthropic/claude-opus-5.5`, `openai/gpt-6.2-sol` and `google/gemini-4-argon`, rotated per item. None is
+an evaluated model, but Opus and Sol share vendors with Fable and Astra, and Argon is also a judge, so it votes
+on the 13 items it wrote. Each item's `creator` is kept in `rekeyed.json` and `items.json` for per-creator results.
 
 1. **Formulas:** the creator picks 2-3 LTL readings over a fixed list of 6-8 propositions for a given set of
    ambiguity types. Spot rejects the set unless every atom is listed, every proposition is used, each reading
