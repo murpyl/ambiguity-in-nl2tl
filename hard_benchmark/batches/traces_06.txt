@@ -40,3 +40,173 @@ id: q0206
 Propositions: a = a request occurs; b = the response is active; c = the response is permitted
 Statement: Requests made while the response is permitted require an active response.
 Trace: step 0: a, b, c; then repeat forever [step 1: (none)]
+
+id: q0207
+Propositions: b = a transaction begins; w = a write is performed; c = the transaction commits; a = the transaction aborts; l = the lock is held; f = a conflict is detected
+Statement: When a transaction begins, the lock is held and no conflict is detected until the transaction commits or aborts. A write is performed only while the lock is held.
+Trace: then repeat forever [step 0: b, l]
+
+id: q0208
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised
+Statement: Whenever a request is made, it is followed by a grant or a denial, and the resource stays locked until the timer expires or an alarm is raised.
+Trace: then repeat forever [step 0: r]
+
+id: q0209
+Propositions: h = the tank level is high; p = the pump is running; v = the valve is open; l = the tank level is low; f = a fault is detected; r = the operator resets the system; a = the alarm is on
+Statement: Whenever the tank level is high, the valve is open and the pump runs until the tank level is low. When a fault is detected, the alarm stays on until the operator resets the system.
+Trace: then repeat forever [step 0: f]
+
+id: q0210
+Propositions: t = a task is assigned; m = the robot is moving; o = an obstacle is detected; s = the robot is stopped; c = the robot is charging; b = the battery is low
+Statement: Task assignment shall be followed by the robot moving, obstacle detection by the robot being stopped, and a low battery by the robot charging.
+Trace: then repeat forever [step 0: t]
+
+id: q0211
+Propositions: p = a commit is pushed; b = a build is running; t = the tests pass; f = the build fails; d = a deployment starts; a = an approval is given; r = a rollback is triggered
+Statement: Whenever a commit is pushed, a build shall be running and no rollback shall be triggered until the tests pass or the build fails; an approval shall be followed by the start of a deployment.
+Trace: then repeat forever [step 0: p]
+
+id: q0212
+Propositions: p = a commit is pushed; b = a build is running; t = the tests pass; f = the build fails; d = a deployment starts; a = an approval is given; r = a rollback is triggered; n = a notification is sent
+Statement: When a commit is pushed, a build runs. Whenever the build fails, a rollback is triggered and a notification is sent, and whenever the tests pass and an approval is given, a deployment starts.
+Trace: then repeat forever [step 0: p]
+
+id: q0213
+Propositions: t = a task is assigned; m = the robot is moving; o = an obstacle is detected; s = the robot is stopped; c = the robot is charging; b = the battery is low; d = the task is done
+Statement: Whenever a task is assigned, the robot moves from the next step on until the task is done or the battery is low. When an obstacle is detected, the robot stops and then charges.
+Trace: step 0: o, s, c; then repeat forever [step 1: (none)]
+
+id: q0214
+Propositions: s = the infusion is started; p = the pump is delivering; o = an occlusion is detected; a = the alarm sounds; n = a nurse acknowledges the alarm; d = the dose is complete; l = the door is locked; b = the battery is low
+Statement: Whenever the infusion is started, the pump shall deliver until the dose is complete; occlusion detection shall be followed by the alarm sounding and then a nurse acknowledging the alarm; the door shall be locked while the battery is low.
+Trace: step 0: o, a, n; then repeat forever [step 1: (none)]
+
+id: q0215
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised; o = the operator overrides
+Statement: When a request is made, the resource is locked and the request is neither granted nor denied until the timer expires. Whenever the timer expires, an alarm is raised or the operator overrides.
+Trace: step 0: r, l; step 1: (none); then repeat forever [step 2: t, a]
+
+id: q0216
+Propositions: b = a transaction begins; w = a write is performed; c = the transaction commits; a = the transaction aborts; l = the lock is held; f = a conflict is detected; r = a rollback is in progress; g = a log entry is written
+Statement: Once a transaction begins, a write that is performed is followed by a log entry being written. Whenever a conflict is detected, a rollback is in progress until the transaction aborts, and the transaction commits only while the lock is held.
+Trace: step 0: b, w, g; then repeat forever [step 1: (none)]
+
+id: q0217
+Propositions: c = a call button is pressed; m = the car is moving; o = the doors are open; a = the car arrives at the floor; b = the door is blocked; e = the emergency stop is pressed
+Statement: Whenever a call button is pressed, the car shall be moving and the doors shall not be open until the car arrives at the floor or the emergency stop is pressed; whenever the door is blocked, an emergency-stop press shall follow.
+Trace: then repeat forever [step 0: c, a]
+
+id: q0218
+Propositions: c = a call button is pressed; m = the car is moving; o = the doors are open; a = the car arrives at the floor; b = the door is blocked; e = the emergency stop is pressed; l = the overload light is on; s = the car is in service mode
+Statement: Whenever a call button is pressed, the car is moving with the doors closed until it arrives at the floor, followed by the doors opening, unless the door is blocked, the emergency stop is pressed, the overload light is on, or the car is in service mode.
+Trace: step 0: c, o, a; then repeat forever [step 1: (none)]
+
+id: q0219
+Propositions: s = a packet is sent; k = an acknowledgement is received; t = the retransmission timer expires; r = the packet is retransmitted; c = the connection is open; e = an error is reported; b = the buffer is full
+Statement: On packet transmission, the connection shall be open and no error shall be reported until an acknowledgement is received; the packet shall be retransmitted when the retransmission timer expires and the buffer is not full.
+Trace: step 0: s, c; step 1: (none); then repeat forever [step 2: k]
+
+id: q0220
+Propositions: t = a task is assigned; m = the robot is moving; o = an obstacle is detected; s = the robot is stopped; c = the robot is charging; b = the battery is low
+Statement: Task assignment shall be followed by the robot moving, obstacle detection by the robot being stopped, and a low battery by the robot charging.
+Trace: step 0: t, m; then repeat forever [step 1: (none)]
+
+id: q0221
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised
+Statement: Whenever a request is made, it is followed by a grant or a denial, and the resource stays locked until the timer expires or an alarm is raised.
+Trace: then repeat forever [step 0: r, d, l]
+
+id: q0222
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised; o = the operator overrides
+Statement: When a request is made, the resource is locked and the request is neither granted nor denied until the timer expires. Whenever the timer expires, an alarm is raised or the operator overrides.
+Trace: then repeat forever [step 0: r, t, a]
+
+id: q0223
+Propositions: s = the infusion is started; p = the pump is delivering; o = an occlusion is detected; a = the alarm sounds; n = a nurse acknowledges the alarm; d = the dose is complete; l = the door is locked
+Statement: Whenever the infusion is started, the pump is delivering and the door is locked until the dose is complete. When an occlusion is detected, it is followed by the alarm sounding, and the alarm keeps sounding until a nurse acknowledges it.
+Trace: then repeat forever [step 0: (none)]
+
+id: q0224
+Propositions: p = a commit is pushed; b = a build is running; t = the tests pass; f = the build fails; d = a deployment starts; a = an approval is given; r = a rollback is triggered
+Statement: Whenever a commit is pushed, a build is running until the tests pass, and no deployment starts until an approval is given or the build fails and a rollback is triggered.
+Trace: then repeat forever [step 0: (none)]
+
+id: q0225
+Propositions: s = a packet is sent; k = an acknowledgement is received; t = the retransmission timer expires; r = the packet is retransmitted; c = the connection is open; e = an error is reported; b = the buffer is full; d = the packet is dropped
+Statement: When a packet is sent, keep the connection open until an acknowledgement is received and, when the retransmission timer expires, respond by reporting an error and dropping the packet if the buffer is full at expiry, or retransmitting the packet otherwise.
+Trace: then repeat forever [step 0: s, k]
+
+id: q0226
+Propositions: b = a transaction begins; w = a write is performed; c = the transaction commits; a = the transaction aborts; l = the lock is held; f = a conflict is detected; r = a rollback is in progress; g = a log entry is written
+Statement: Once a transaction begins, a write that is performed is followed by a log entry being written. Whenever a conflict is detected, a rollback is in progress until the transaction aborts, and the transaction commits only while the lock is held.
+Trace: then repeat forever [step 0: b, f, r]
+
+id: q0227
+Propositions: c = a call button is pressed; m = the car is moving; o = the doors are open; a = the car arrives at the floor; b = the door is blocked; e = the emergency stop is pressed
+Statement: Whenever a call button is pressed, the car shall be moving and the doors shall not be open until the car arrives at the floor or the emergency stop is pressed; whenever the door is blocked, an emergency-stop press shall follow.
+Trace: then repeat forever [step 0: c, m]
+
+id: q0228
+Propositions: s = a packet is sent; k = an acknowledgement is received; t = the retransmission timer expires; r = the packet is retransmitted; c = the connection is open; e = an error is reported
+Statement: When a packet is sent, the connection is open and the packet is not retransmitted until an acknowledgement is received or the retransmission timer expires. Whenever the retransmission timer expires, the packet is retransmitted or an error is reported.
+Trace: step 0: s, c; step 1: (none); then repeat forever [step 2: k]
+
+id: q0229
+Propositions: c = a call button is pressed; m = the car is moving; o = the doors are open; a = the car arrives at the floor; b = the door is blocked; e = the emergency stop is pressed; l = the overload light is on; s = the car is in service mode
+Statement: Whenever a call button is pressed, the car is moving with the doors closed until it arrives at the floor, followed by the doors opening, unless the door is blocked, the emergency stop is pressed, the overload light is on, or the car is in service mode.
+Trace: then repeat forever [step 0: c]
+
+id: q0230
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised; o = the operator overrides; s = a session is open
+Statement: When a request is made while a session is open, the resource is locked until a grant is issued or the request is denied. If the timer expires, an alarm is raised and stays raised until the operator overrides.
+Trace: then repeat forever [step 0: t]
+
+id: q0231
+Propositions: p = a commit is pushed; b = a build is running; t = the tests pass; f = the build fails; d = a deployment starts; a = an approval is given; r = a rollback is triggered
+Statement: Whenever a commit is pushed, a build shall be running and no rollback shall be triggered until the tests pass or the build fails; an approval shall be followed by the start of a deployment.
+Trace: step 0: d, a; then repeat forever [step 1: (none)]
+
+id: q0232
+Propositions: t = a task is assigned; m = the robot is moving; o = an obstacle is detected; s = the robot is stopped; c = the robot is charging; b = the battery is low
+Statement: Whenever a task is assigned, the robot moves. When an obstacle is detected, the robot stops and charges if the battery is low.
+Trace: then repeat forever [step 0: o]
+
+id: q0233
+Propositions: h = the tank level is high; p = the pump is running; v = the valve is open; l = the tank level is low; f = a fault is detected; r = the operator resets the system; a = the alarm is on; m = the system is in manual mode
+Statement: On fault detection, the alarm shall be on and the system shall be in manual mode until the operator performs the required system reset. Whenever the tank level is high, it shall reach a low level, and until it is low, the pump shall be running and the valve shall be open.
+Trace: then repeat forever [step 0: f, a, m]
+
+id: q0234
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised; o = the operator overrides
+Statement: When a request is made, the resource is locked and the request is neither granted nor denied until the timer expires. Whenever the timer expires, an alarm is raised or the operator overrides.
+Trace: then repeat forever [step 0: r]
+
+id: q0235
+Propositions: c = a call button is pressed; m = the car is moving; o = the doors are open; a = the car arrives at the floor; b = the door is blocked; e = the emergency stop is pressed; l = the overload light is on
+Statement: In response to a call-button press, the car shall move with the doors closed until it arrives at the floor; the car shall not move while the door is blocked, the emergency stop is pressed, or the overload light is on.
+Trace: then repeat forever [step 0: m, l]
+
+id: q0236
+Propositions: t = a task is assigned; m = the robot is moving; o = an obstacle is detected; s = the robot is stopped; c = the robot is charging; b = the battery is low
+Statement: Whenever a task is assigned, the robot moves. When an obstacle is detected, the robot stops and charges if the battery is low.
+Trace: step 0: t; then repeat forever [step 1: m]
+
+id: q0237
+Propositions: r = a request is made; g = a grant is issued; d = the request is denied; l = the resource is locked; t = the timer expires; a = an alarm is raised
+Statement: Whenever a request is made, it is followed by a grant or a denial, and the resource stays locked until the timer expires or an alarm is raised.
+Trace: then repeat forever [step 0: (none)]
+
+id: q0238
+Propositions: s = a packet is sent; k = an acknowledgement is received; t = the retransmission timer expires; r = the packet is retransmitted; c = the connection is open; e = an error is reported; b = the buffer is full; d = the packet is dropped
+Statement: When a packet is sent, the connection is open until an acknowledgement is received. Whenever the retransmission timer expires, the packet is retransmitted. Whenever the buffer is full, the packet is dropped and an error is reported.
+Trace: then repeat forever [step 0: s]
+
+id: q0239
+Propositions: t = a task is assigned; m = the robot is moving; o = an obstacle is detected; s = the robot is stopped; c = the robot is charging; b = the battery is low; d = the task is done; h = a human is in the work area
+Statement: Whenever a task is assigned, the robot is moving and not stopped until the task is done or an obstacle is detected. Whenever the battery is low, the robot charges until a human is in the work area.
+Trace: step 0: t, m; step 1: (none); then repeat forever [step 2: o]
+
+id: q0240
+Propositions: s = the infusion is started; p = the pump is delivering; o = an occlusion is detected; a = the alarm sounds; n = a nurse acknowledges the alarm; d = the dose is complete
+Statement: When the infusion is started, the pump shall be delivering and the alarm shall sound on occlusion detection until the dose is complete; when the alarm sounds, a nurse shall acknowledge it.
+Trace: then repeat forever [step 0: (none)]
