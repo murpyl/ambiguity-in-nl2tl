@@ -52,9 +52,9 @@ chathistory/
 tmp/
 
 #Outputs
-/verifier_output/requests/
-/verifier_output/samples/
-/verifier_output/families/
+/v1/verifier_output/requests/
+/v1/verifier_output/samples/
+/v1/verifier_output/families/
 /hard_benchmark/rekey/requests/
 *.log
 
