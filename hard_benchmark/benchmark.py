@@ -397,7 +397,8 @@ def openrouter(model, samples, anthropic=False):
     base = HERE / "runs" / model.split("/")[-1]
     jobs = [(base / f"s{s:02}" / b.name, b) for s in range(1, samples + 1)
             for b in sorted((HERE / "batches").glob("*.txt")) if not (base / f"s{s:02}" / b.name).exists()]
-    if not anthropic and batch_is_cheaper(model):
+    pending = base / "batch_ids.json"
+    if not anthropic and (pending.exists() and json.loads(pending.read_text()) or batch_is_cheaper(model)):
         return openrouter_batch(model, base, jobs, settings)
     print(f"{model}: {len(jobs)} calls", flush=True)
     def ask(job):
@@ -459,7 +460,7 @@ def openrouter_batch(model, base, jobs, settings):
     import time
     ids_file = base / "batch_ids.json"
     ids = json.loads(ids_file.read_text()) if ids_file.exists() else {}
-    by_sample = {}
+    by_sample, failed, saved = {}, [], 0
     for out, batch in jobs:
         by_sample.setdefault(out.parent.name, []).append((out, batch))
     print(f"{model}: batch API, {len(jobs)} requests in {len(by_sample)} batches", flush=True)
@@ -470,11 +471,12 @@ def openrouter_batch(model, base, jobs, settings):
             status, made = openrouter_api("POST", "/batches", dict(endpoint="/v1/chat/completions", model=model,
                                                                    requests=requests))
             if status != 202:
-                sys.exit(f"{model} {sample}: batch submit returned HTTP {status}")
+                print(f"{model} {sample}: batch submit returned HTTP {status}; rerun to resubmit", flush=True)
+                failed += [f"{sample}/{batch.name}" for _, batch in todo]
+                continue
             ids[sample] = made["id"]
             base.mkdir(parents=True, exist_ok=True)
             ids_file.write_text(json.dumps(ids, indent=2))
-    failed = []
     while ids:
         time.sleep(60)
         for sample, batch_id in list(ids.items()):
@@ -486,19 +488,23 @@ def openrouter_batch(model, base, jobs, settings):
             results = {r["custom_id"]: r for r in batch.get("results") or []}
             with open(base / "usage.jsonl", "a") as log:
                 log.write(json.dumps(dict(batch=sample, id=batch_id, status=batch["status"], usage=batch.get("usage"))) + "\n")
-            for out, prompt in by_sample.get(sample, []):
+            for prompt in sorted((HERE / "batches").glob("*.txt")):
+                out = base / sample / prompt.name
+                if out.exists() or prompt.name not in results and sample not in by_sample:
+                    continue
                 body = ((results.get(prompt.name) or {}).get("response") or {}).get("body") or {}
                 choice = (body.get("choices") or [{}])[0]
                 content = (choice.get("message") or {}).get("content") or ""
                 if choice.get("finish_reason") == "stop" and content.strip():
                     out.parent.mkdir(parents=True, exist_ok=True)
                     out.write_text(content)
+                    saved += 1
                 else:
                     failed.append(f"{sample}/{prompt.name}")
             print(f"{model} {sample}: {batch['status']}, cost ${(batch.get('usage') or {}).get('cost')}", flush=True)
             del ids[sample]
             ids_file.write_text(json.dumps(ids, indent=2))
-    print(f"{model}: {len(jobs) - len(failed)} saved, {len(failed)} failed {failed}; rerun to resubmit failures",
+    print(f"{model}: {saved} saved, {len(failed)} failed {failed}; rerun to resubmit failures",
           flush=True)
 
 
