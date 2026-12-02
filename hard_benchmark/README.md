@@ -156,6 +156,11 @@ again, so an interrupted run resumes. Then `collect` and `score` each `sNN`, and
 
     PYTHONPATH=. python hard_benchmark/benchmark.py openrouter qwen/qwen3.8-flash 3   # paid
 
+When OpenRouter's `MODEL:batch` variant is cheaper (lower on prompt or completion price and no dearer on either),
+`openrouter` uses the Batch API instead: one batch per sample, polled once a minute, with batch IDs in
+`runs/<model>/batch_ids.json` so an interrupted run polls them again rather than resubmitting. Rerun the command to
+resubmit failed replies. OpenRouter reserves each batch's estimated cost at `max_tokens` before accepting it.
+
 `--anthropic` sends a Claude model to the Anthropic API with `ANTHROPIC_API_KEY` instead of OpenRouter, with the
 same settings and output folder. The model ID drops the `anthropic/` prefix and turns dots into dashes.
 
