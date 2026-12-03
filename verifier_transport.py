@@ -31,11 +31,13 @@ def request_directory_name(identity):
 
 def _redact(value):
     """Keep audit data exact except credentials, even if a provider echoes them."""
-    secret = os.environ.get("OPENROUTER_API_KEY", "")
+    secrets = [s for s in (os.environ.get(n, "") for n in ("OPENROUTER_API_KEY", "ANTHROPIC_API_KEY")) if s]
 
     def clean(item):
         if isinstance(item, str):
-            return item.replace(secret, "[REDACTED]") if secret else item
+            for secret in secrets:
+                item = item.replace(secret, "[REDACTED]")
+            return item
         if isinstance(item, dict):
             result = {}
             for key, child in item.items():
@@ -139,17 +141,20 @@ def _api_error(body=None, status=None, exception_name=""):
 
 
 class OpenRouterTransport:
-    def __init__(self):
+    """OpenRouter by default; anthropic=True uses Anthropic's OpenAI-compatible endpoint with ANTHROPIC_API_KEY."""
+
+    def __init__(self, anthropic=False):
         from dotenv import load_dotenv
         from openai import OpenAI
 
         load_dotenv()
-        key = os.environ.get("OPENROUTER_API_KEY")
+        name, url = (("ANTHROPIC_API_KEY", "https://api.anthropic.com/v1/") if anthropic
+                     else ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1"))
+        key = os.environ.get(name)
         if not key:
-            raise BatchError("configuration", "OPENROUTER_API_KEY is not set")
+            raise BatchError("configuration", f"{name} is not set")
         # This module owns bounded retries so SDK retries cannot multiply them.
-        self.client = OpenAI(api_key=key, base_url="https://openrouter.ai/api/v1",
-                             max_retries=0, timeout=600)
+        self.client = OpenAI(api_key=key, base_url=url, max_retries=0, timeout=600)
 
     def complete(self, model, messages, settings):
         try:

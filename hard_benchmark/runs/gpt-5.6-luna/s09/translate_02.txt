@@ -1,0 +1,30 @@
+{"id":"t0031","formula":"((!a)&&(!s)&&X((r->((X((!c)U(c&&X(p&&(a||s)))))&&((w)||X((((l&&p)&&(!c))U((b&&p)))||(((b&&p)&&(!c))U((l&&p))))))))))"}
+{"id":"t0032","formula":"G(a->XF(b&&XF c))"}
+{"id":"t0033","formula":"((!f)&&G(Xf<->(h&&Xh)))"}
+{"id":"t0034","formula":"((!a)&&(!s)&&G(r->(X((!c)U(c&&X(p&&(a||s)))))&&((w)||((X((!c)U(l&&p)))&&X((!c)U(b&&p))))))"}
+{"id":"t0035","formula":"FG(a->b)"}
+{"id":"t0036","formula":"((!c)W((a&&(!c))&&((!c)W(b&&(!c))))||(!c)W((b&&(!c))&&((!c)W(a&&(!c)))))"}
+{"id":"t0037","formula":"G((h->F(a||x))&&(l->F b)&&(a->X(!h))&&(b->X(!l))&&(x->X(!h)))"}
+{"id":"t0038","formula":"aU(b&&Gb)"}
+{"id":"t0039","formula":"(G((!a)&&(!l)&&(!b)))||(((!a)&&(!l)&&(!b))U(a&&(!l)&&(!b)&&X(((!c)&&(((l||b)->((p||q)&&(!h)&&(!k)))) )U(c&&(((l||b)->((p||q)&&(!h)&&(!k))))))))"}
+{"id":"t0040","formula":"aU(b||c)"}
+{"id":"t0041","formula":"Ga||(aU(b&&a))"}
+{"id":"t0042","formula":"G((r&&w)->(((p)->Xk)&&((!p)->(Xk||XXk))&&((X(r&&w))->XXs)&&(((!p)&&(!Xk)&&XX(r&&w))->XXXs)))"}
+{"id":"t0043","formula":"G((h&&Xh)->Xf)"}
+{"id":"t0044","formula":"G(a->((b||c)Wd))"}
+{"id":"t0045","formula":"X(a->b)"}
+{"id":"t0046","formula":"G(r->((p&&(a||X(a||x)||XX(a||x)))||((!p)&&(X(a||X((h&&!a&&!x)U((a||x)||((!h)&&(!a)&&(!x)&&X((h&&!a&&!x)U((a||x)||((!h)&&(a||x))))))))))))"}
+{"id":"t0047","formula":"G(a->XG(!b))"}
+{"id":"t0048","formula":"G((!a&&!b)->c)"}
+{"id":"t0049","formula":"((Fc)->(((Fa)&&(Fb))&&(((!c)U((a&&!c)&&((!c)U(b&&!c))))||((!c)U((b&&!c)&&((!c)U(a&&!c)))))))"}
+{"id":"t0050","formula":"a->XF b"}
+{"id":"t0051","formula":"G F(!a&&!b)"}
+{"id":"t0052","formula":"a&&b&&X(a&&b)"}
+{"id":"t0053","formula":"G F(!a&&!b)"}
+{"id":"t0054","formula":"G(a->((b||c)Wd))"}
+{"id":"t0055","formula":"G(!s)||((!s)U(s&&X(((N)Ut)||((N)U((C&&!t)&&(((N)Ut)||((N)U((C&&!t)&&(((N)Ut)||((N)U(C&&!t&&f))))))))))))"}
+{"id":"t0056","formula":"G(r->((!g)W(g&&(cWd))))"}
+{"id":"t0057","formula":"G(X(a->b))"}
+{"id":"t0058","formula":"Ga||(aU(b&&c))"}
+{"id":"t0059","formula":"((a->s)&&(!s->X(a->s))&&G((s->a)&&(r->(a->s))&&(s->X(r||((!s)&&X(r||(!s)))))&&((r&&!s)->X(a->s))&&((!s&&X(!s))->XX(a->s))&&(s->(p||q))))"}
+{"id":"t0060","formula":"F(a&&Xa)&&F(b&&Xb)"}

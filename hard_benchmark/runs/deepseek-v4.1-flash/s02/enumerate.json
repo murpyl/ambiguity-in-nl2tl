@@ -1,0 +1,610 @@
+[
+  {
+    "id": "e0001",
+    "formulas": [
+      "F (a && b)",
+      "F a && F b"
+    ]
+  },
+  {
+    "id": "e0002",
+    "formulas": [
+      "(a && c) U b"
+    ]
+  },
+  {
+    "id": "e0003",
+    "formulas": [
+      "G (c -> X (a U b))"
+    ]
+  },
+  {
+    "id": "e0004",
+    "formulas": [
+      "G (c -> X (F (a && b)))",
+      "G (c -> X (F a && F b))"
+    ]
+  },
+  {
+    "id": "e0005",
+    "formulas": [
+      "G ((r && !v && !m) -> ((e -> a) && (!e -> (X (g && v && X (v U d)) || X (X (g && v && X (v U d))))) && X ((g && v) -> X (v U d)) && X (X ((g && v) -> X (v U d)))))"
+    ]
+  },
+  {
+    "id": "e0006",
+    "formulas": [
+      "(a && b) && X (a && b)"
+    ]
+  },
+  {
+    "id": "e0007",
+    "formulas": [
+      "a U b"
+    ]
+  },
+  {
+    "id": "e0008",
+    "formulas": [
+      "(!s) W (s && !( ((p && !n) && X ((!t) U ((p && !n && !t) && X ((!t) U ((p && !n && !t) && !f))))) || (!(p && !n) && X ((!t) U ((p && !n && !t) && X ((!t) U ((p && !n && !t) && X ((!t) U ((p && !n && !t) && !f)))))))) )"
+    ]
+  },
+  {
+    "id": "e0009",
+    "formulas": [
+      "(!a && !s) && G (r -> ( X ((!c) U (c && X (F ((a || s) && p)))) && (!w -> (X ((!c) U (l && p)) && X ((!c) U (b && p)))) ) )"
+    ]
+  },
+  {
+    "id": "e0010",
+    "formulas": [
+      "!a && !b"
+    ]
+  },
+  {
+    "id": "e0011",
+    "formulas": [
+      "G (a -> X (F b))"
+    ]
+  },
+  {
+    "id": "e0012",
+    "formulas": [
+      "G (c -> (a U b))"
+    ]
+  },
+  {
+    "id": "e0013",
+    "formulas": [
+      "a U (G b)"
+    ]
+  },
+  {
+    "id": "e0014",
+    "formulas": [
+      "G (c -> X ( ((!d) U ((a && b) && !d)) && F d ))",
+      "G (c -> X ( ((!d) U (a && !d)) && ((!d) U (b && !d)) && F d ))"
+    ]
+  },
+  {
+    "id": "e0015",
+    "formulas": [
+      "G (a U b)"
+    ]
+  },
+  {
+    "id": "e0016",
+    "formulas": [
+      "a U (b || c)",
+      "a W (b || c)"
+    ]
+  },
+  {
+    "id": "e0017",
+    "formulas": [
+      "G(c -> X( (!d U (a && !d)) && (!d U (b && !d)) ))"
+    ]
+  },
+  {
+    "id": "e0018",
+    "formulas": [
+      "a -> X b",
+      "a -> X F b"
+    ]
+  },
+  {
+    "id": "e0019",
+    "formulas": [
+      "G(h -> X F (a || x)) && G(l -> X F b) && G(h -> X( (l -> (!b U (a || x))) U (a || x) ))"
+    ]
+  },
+  {
+    "id": "e0020",
+    "formulas": [
+      "G((s && !t) -> X F a) && G(a -> X( a U c )) && G(a -> (!b && !l)) && G(c -> X k) && !k"
+    ]
+  },
+  {
+    "id": "e0021",
+    "formulas": [
+      "X(a -> b)",
+      "X(a -> F b)"
+    ]
+  },
+  {
+    "id": "e0022",
+    "formulas": [
+      "F G(a -> X b)",
+      "F G(a -> X F b)"
+    ]
+  },
+  {
+    "id": "e0023",
+    "formulas": [
+      "( (!a && !l && !b) W (a && !l && !b && X( F c && ( ( (!c U (l && ((p || q) && !h && !k))) || (c && l && ((p || q) && !h && !k)) ) && ( (!c U (b && ((p || q) && !h && !k))) || (c && b && ((p || q) && !h && !k)) ) ) ) ) )"
+    ]
+  },
+  {
+    "id": "e0024",
+    "formulas": [
+      "G( (!a && !b) -> c )",
+      "F( c && !a && !b )"
+    ]
+  },
+  {
+    "id": "e0025",
+    "formulas": [
+      "G( (r && w) -> (X k || X X k) ) && G( ((r && w) && p) -> X k ) && G( (r && w) -> X( ((r && w) -> X s) U k ) )",
+      "G( (r && w) -> (X k || X X k) ) && G( ((r && w) && p) -> X k ) && G( (r && w) -> X( ((r && w) -> X s) U (k && ((r && w) -> X s)) ) )"
+    ]
+  },
+  {
+    "id": "e0026",
+    "formulas": [
+      "G F (!a && !b)"
+    ]
+  },
+  {
+    "id": "e0027",
+    "formulas": [
+      "( (!a && !e) W (a && !e && X( G( e && (p || q) && g && !h ) && F c ) ) )"
+    ]
+  },
+  {
+    "id": "e0028",
+    "formulas": [
+      "G( (a && X a) -> X X b )",
+      "G( (a && X a) -> X X F b )"
+    ]
+  },
+  {
+    "id": "e0029",
+    "formulas": [
+      "G( a -> b )",
+      "G( a -> X F b )"
+    ]
+  },
+  {
+    "id": "e0030",
+    "formulas": [
+      "G( (h && X h) -> X f )"
+    ]
+  },
+  {
+    "id": "e0031",
+    "formulas": [
+      "a W (b && c)",
+      "(a && c) W b"
+    ]
+  },
+  {
+    "id": "e0032",
+    "formulas": [
+      "((s <-> a) && (X s <-> (X a && !(s && !X r))) && G( X X s <-> (X X a && !( (X s && !X X r) || (s && !X r && !X X r) ) ) ) && G(s -> (p || q)))"
+    ]
+  },
+  {
+    "id": "e0033",
+    "formulas": [
+      "G F (a && X F b)"
+    ]
+  },
+  {
+    "id": "e0034",
+    "formulas": [
+      "G( r -> ( X F g -> X( (!g) U (g && (c W d)) ) ) )"
+    ]
+  },
+  {
+    "id": "e0035",
+    "formulas": [
+      "G(a -> X G !b)"
+    ]
+  },
+  {
+    "id": "e0036",
+    "formulas": [
+      "G(a -> (b <-> !c))"
+    ]
+  },
+  {
+    "id": "e0037",
+    "formulas": [
+      "G(a -> X F(b && X F c))"
+    ]
+  },
+  {
+    "id": "e0038",
+    "formulas": [
+      "(G F (h && X h)) && (G F (f && X f))",
+      "G F (h && f && X(h && f))"
+    ]
+  },
+  {
+    "id": "e0039",
+    "formulas": [
+      "F(a && b && X(a && b))",
+      "(F(a && X a)) && (F(b && X b))"
+    ]
+  },
+  {
+    "id": "e0040",
+    "formulas": [
+      "(!a) W (a && (w || X( (!c) W (c && (w || (p && ((!d) W (d && q))))) ) ) )"
+    ]
+  },
+  {
+    "id": "e0041",
+    "formulas": [
+      "G( r -> ( (p && (a || X(a || x) || X X(a || x))) || (!p && (a || X( (!h) W (a || x || h && X( (!h) W (a || x || h && X( (!h) W (a || x) ) ) ) ) ) ) ) ) )"
+    ]
+  },
+  {
+    "id": "e0042",
+    "formulas": [
+      "G( r -> ( (a || X(a || n) || X X(a || n)) || (X(e && u) && (X X(a || n) || X X X(a || n))) ) )"
+    ]
+  },
+  {
+    "id": "e0043",
+    "formulas": [
+      "G( j && !c && !o -> (l && X( (p || q) W f )) ) && G(!(p && q))"
+    ]
+  },
+  {
+    "id": "e0044",
+    "formulas": [
+      "F(a W b)"
+    ]
+  },
+  {
+    "id": "e0045",
+    "formulas": [
+      "F(a && X F b)"
+    ]
+  },
+  {
+    "id": "e0046",
+    "formulas": [
+      "F (!a && !b)"
+    ]
+  },
+  {
+    "id": "e0047",
+    "formulas": [
+      "F ((a && b) && X ((a && b) U c))"
+    ]
+  },
+  {
+    "id": "e0048",
+    "formulas": [
+      "G (a -> ((b || c) U d))",
+      "G (a -> ((b U d) || (c U d)))"
+    ]
+  },
+  {
+    "id": "e0049",
+    "formulas": [
+      "G (a -> ((b || c) W d))",
+      "G (a -> ((b W d) || (c W d)))"
+    ]
+  },
+  {
+    "id": "e0050",
+    "formulas": [
+      "F (a && X b) && F (c && X d)"
+    ]
+  },
+  {
+    "id": "e0051",
+    "formulas": [
+      "((!c) W a) && ((!c) W b)"
+    ]
+  },
+  {
+    "id": "e0052",
+    "formulas": [
+      "F G (a -> b)"
+    ]
+  },
+  {
+    "id": "e0053",
+    "formulas": [
+      "G (q -> !( (!(r || d)) U ( (p && !g && !(r || d)) && X ( (!(r || d)) U ( (p && !g && !(r || d)) && X ( (!(r || d)) U (p && !g && !(r || d)) ) ) ) ) ) )"
+    ]
+  },
+  {
+    "id": "e0054",
+    "formulas": [
+      "a -> b"
+    ]
+  },
+  {
+    "id": "e0055",
+    "formulas": [
+      "G (a -> G b)",
+      "G (a -> F G b)"
+    ]
+  },
+  {
+    "id": "e0056",
+    "formulas": [
+      "G ((a && c) -> b)"
+    ]
+  },
+  {
+    "id": "e0057",
+    "formulas": [
+      "G (a -> X G b)"
+    ]
+  },
+  {
+    "id": "e0058",
+    "formulas": [
+      "((b && c) -> (a && !d)) && G (X (b && c) -> ((a && !d) || X (a && !d))) && G ((X (b && c) && X X (b && c)) -> (((a && !d) && X (a && !d)) || ((a && !d) && X X (a && !d)) || (X (a && !d) && X X (a && !d))))"
+    ]
+  },
+  {
+    "id": "e0059",
+    "formulas": [
+      "G (s -> ((p && l) U d)) && G (o -> F a) && G (a -> (a U n))"
+    ]
+  },
+  {
+    "id": "e0060",
+    "formulas": [
+      "G (c -> ((m && !o) U a)) && G ((b || e || l) -> !m)"
+    ]
+  },
+  {
+    "id": "e0061",
+    "formulas": [
+      "(G (t -> (X (F m)))) && (G (o -> (X (F s)))) && (G (b -> (X (F c))))"
+    ]
+  },
+  {
+    "id": "e0062",
+    "formulas": [
+      "(G (h -> ((X (F p)) && (v W l)))) && (G (f -> ((a && m) W r)))"
+    ]
+  },
+  {
+    "id": "e0063",
+    "formulas": [
+      "(G (r -> (X (F (d || (g && l)))))) && (G (t -> a))"
+    ]
+  },
+  {
+    "id": "e0064",
+    "formulas": [
+      "(G (s -> (p W d))) && (G (o -> (X (F (a && (X (F n))))))) && (G (b -> l))"
+    ]
+  },
+  {
+    "id": "e0065",
+    "formulas": [
+      "(G (b -> ((l && !r) W (c || a)))) && (G (w -> !f))"
+    ]
+  },
+  {
+    "id": "e0066",
+    "formulas": [
+      "(G (h -> ((v && p) W l))) && (G (f -> (a W r)))"
+    ]
+  },
+  {
+    "id": "e0067",
+    "formulas": [
+      "(G (s -> (l && (X (F p))))) && (G (o -> (X (F (a && (X (F n))))))) && (G (d -> !p))"
+    ]
+  },
+  {
+    "id": "e0068",
+    "formulas": [
+      "(G (p -> (X (F b)))) && (G (t -> ((X (F a)) && (X (F d))))) && (G (f -> ((X (F r)) && (X (F n)))))"
+    ]
+  },
+  {
+    "id": "e0069",
+    "formulas": [
+      "(G (s -> (c && (!r W (k || t))))) && (G (t -> (r || e)))",
+      "(G (s -> ((c && !r) W (k || t)))) && (G (t -> (r || e)))"
+    ]
+  },
+  {
+    "id": "e0070",
+    "formulas": [
+      "(G (t -> ((((!o && !b) -> m) && (o -> s) && (b -> c)) W d)))"
+    ]
+  },
+  {
+    "id": "e0071",
+    "formulas": [
+      "(G (b -> (l W (c || a || f)))) && (G (b -> (X (F w))))"
+    ]
+  },
+  {
+    "id": "e0072",
+    "formulas": [
+      "(G (r -> (s W (g || d)))) && (G (t -> (a && (!o -> l))))",
+      "(G (r -> (s W (g || d)))) && (G (t -> (a && (l W o))))"
+    ]
+  },
+  {
+    "id": "e0073",
+    "formulas": [
+      "(G (r -> ((X (F (g || d))) && (l W (t || a)))))",
+      "((G (r -> (X (F (g || d))))) && (l W (t || a)))"
+    ]
+  },
+  {
+    "id": "e0074",
+    "formulas": [
+      "(G (b -> (G (w -> (X (F g)))))) && (G (f -> (r W a))) && (G (c -> l))"
+    ]
+  },
+  {
+    "id": "e0075",
+    "formulas": [
+      "(G (c -> ((m && !o) W (a || e)))) && (G (b -> (X (F e))))"
+    ]
+  },
+  {
+    "id": "e0076",
+    "formulas": [
+      "G(b -> ((l && !f) W (c || a))) && G(w -> l)"
+    ]
+  },
+  {
+    "id": "e0077",
+    "formulas": [
+      "G(s -> ((c && !e) W k)) && G((t && !b) -> r)"
+    ]
+  },
+  {
+    "id": "e0078",
+    "formulas": [
+      "G((r && s) -> (l W (g || d))) && G(t -> (a && (a W o)))"
+    ]
+  },
+  {
+    "id": "e0079",
+    "formulas": [
+      "G(h -> ((p && v) U l)) && G(f -> F r)"
+    ]
+  },
+  {
+    "id": "e0080",
+    "formulas": [
+      "G(s -> (c W k)) && G(t -> r) && G(b -> (d && e))"
+    ]
+  },
+  {
+    "id": "e0081",
+    "formulas": [
+      "G(f -> ((a && m) W r)) && G(h -> ((p && v) U l))"
+    ]
+  },
+  {
+    "id": "e0082",
+    "formulas": [
+      "G(t -> m) && G(o -> (s && (b -> c)))"
+    ]
+  },
+  {
+    "id": "e0083",
+    "formulas": [
+      "G(s -> (c W k)) && G(t -> F (r || e))"
+    ]
+  },
+  {
+    "id": "e0084",
+    "formulas": [
+      "G(s -> ((p && (o -> (a W d))) W d)) && G(a -> F n)"
+    ]
+  },
+  {
+    "id": "e0085",
+    "formulas": [
+      "G(s -> (c W k)) && G(t -> ((b -> (e && d)) && (!b -> r)))"
+    ]
+  },
+  {
+    "id": "e0086",
+    "formulas": [
+      "G((c && !(b || e || l || s)) -> (((m && !o) U a) && G(a -> F o)))"
+    ]
+  },
+  {
+    "id": "e0087",
+    "formulas": [
+      "G(p -> ((b && !r) W (t || f))) && G(a -> F d)"
+    ]
+  },
+  {
+    "id": "e0088",
+    "formulas": [
+      "G(r -> (F g || (X d && X l))) && G((t && !o) -> F a)"
+    ]
+  },
+  {
+    "id": "e0089",
+    "formulas": [
+      "G(r -> ((l && !g && !d) W t)) && G(t -> (a || o))"
+    ]
+  },
+  {
+    "id": "e0090",
+    "formulas": [
+      "G(c -> ((m && !o) W a)) && G((b || e || l || s) -> !m)"
+    ]
+  },
+  {
+    "id": "e0091",
+    "formulas": [
+      "(G(t -> ((m && !s) U (d || o)))) && (G(b -> (c U h)))",
+      "(G(t -> (m && (!s U (d || o))))) && (G(b -> (c U h)))"
+    ]
+  },
+  {
+    "id": "e0092",
+    "formulas": [
+      "(G(p -> (b U t))) && (!d W (a || (f && r)))",
+      "(G(p -> ((b U t) && (!d W (a || (f && r))))))"
+    ]
+  },
+  {
+    "id": "e0093",
+    "formulas": [
+      "(G(s -> ((p && !o) U d))) && (G(o -> (a U n)))",
+      "(G(s -> (p && (!o U d)))) && (G(o -> (a U n)))"
+    ]
+  },
+  {
+    "id": "e0094",
+    "formulas": [
+      "(G(t -> X(m U (d || b)))) && (G(o -> (s && X c)))",
+      "(G(t -> X(m U (d || b)))) && (G(o -> (s U c)))"
+    ]
+  },
+  {
+    "id": "e0095",
+    "formulas": [
+      "(G(p -> b)) && (G(f -> (r && n))) && (G((t && a) -> d))"
+    ]
+  },
+  {
+    "id": "e0096",
+    "formulas": [
+      "(G(h -> ((p && v) U l))) && (G(f -> (!p W r)))",
+      "(G(h -> (p && (v U l)))) && (G(f -> (!p W r)))"
+    ]
+  },
+  {
+    "id": "e0097",
+    "formulas": [
+      "(G(c -> ((m && !o) U a))) && (G(b -> (e || l)))",
+      "(G(c -> (m && (!o U a)))) && (G(b -> (e || l)))"
+    ]
+  }
+]
