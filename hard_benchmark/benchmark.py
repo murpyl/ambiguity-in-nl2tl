@@ -472,7 +472,7 @@ def openrouter_batch(model, base, jobs, settings):
     print(f"{model}: batch API, {len(jobs)} requests in {len(by_sample)} batches", flush=True)
     for sample, todo in by_sample.items():
         if sample not in ids:
-            requests = [dict(custom_id=batch.name, body=dict(messages=[{"role": "user", "content": batch.read_text()}],
+            requests = [dict(custom_id=batch.stem, body=dict(messages=[{"role": "user", "content": batch.read_text()}],
                                                              **settings)) for _, batch in todo]
             status, made = openrouter_api("POST", "/batches", dict(endpoint="/v1/chat/completions", model=model,
                                                                    requests=requests))
@@ -501,9 +501,9 @@ def openrouter_batch(model, base, jobs, settings):
                 log.write(json.dumps(dict(batch=sample, id=batch_id, status=batch["status"], usage=batch.get("usage"))) + "\n")
             for prompt in sorted((HERE / "batches").glob("*.txt")):
                 out = base / sample / prompt.name
-                if out.exists() or prompt.name not in results and sample not in by_sample:
+                if out.exists() or prompt.stem not in results and sample not in by_sample:
                     continue
-                body = ((results.get(prompt.name) or {}).get("response") or {}).get("body") or {}
+                body = ((results.get(prompt.stem) or {}).get("response") or {}).get("body") or {}
                 choice = (body.get("choices") or [{}])[0]
                 content = (choice.get("message") or {}).get("content") or ""
                 if choice.get("finish_reason") == "stop" and content.strip():
