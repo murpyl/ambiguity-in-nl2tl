@@ -428,6 +428,7 @@ def openrouter(model, samples, anthropic=False):
 
 
 def openrouter_api(method, path, body=None):
+    import http.client
     import urllib.error
     import urllib.request
     from dotenv import load_dotenv
@@ -440,7 +441,12 @@ def openrouter_api(method, path, body=None):
         with urllib.request.urlopen(request, timeout=600) as response:
             return response.status, json.loads(response.read())
     except urllib.error.HTTPError as error:
-        return error.code, error.read().decode(errors="replace")[:500]
+        try:
+            return error.code, error.read().decode(errors="replace")[:500]
+        except (OSError, http.client.HTTPException):
+            return error.code, None
+    except (OSError, http.client.HTTPException) as error:
+        return 0, repr(error)
 
 
 def batch_is_cheaper(model):
