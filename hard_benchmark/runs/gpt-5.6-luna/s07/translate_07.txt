@@ -1,0 +1,30 @@
+{"id":"t0181","formula":"G((a&&Xa)->XXb)"}
+{"id":"t0182","formula":"G((r&&w)->((p->Xk)&&(!p->(Xk||XXk))&&(X(r&&w&&!k)->XXs)))"}
+{"id":"t0183","formula":"G(r->X(((a||n)||(!a&&!n&&((e&&u&&!a&&!n&&(X(a||n)||XX(a||n)))||X((a||n)||(!a&&!n&&e&&u&&!a&&!n&&(X(a||n)||XX(a||n))))))))))"}
+{"id":"t0184","formula":"G((r&&!m&&!v)->((e->a)&&(!e->((X(g&&v)&&(X(v U d)||XX(v U d)))&&((!X(g&&v)&&XX(g&&v))->XXX(v U d))))))"}
+{"id":"t0185","formula":"(G F(h&&Xh))&&(G F(f&&Xf))"}
+{"id":"t0186","formula":"(G F(h&&Xh))&&(G F(f&&Xf))"}
+{"id":"t0187","formula":"G((!a&&!b)->c)"}
+{"id":"t0188","formula":"a->Fb"}
+{"id":"t0189","formula":"G((r&&!m&&!v)->((e->a)&&(e||(X(g&&v&&X(v U d))||XX(g&&v&&X(v U d))))))"}
+{"id":"t0190","formula":"G(a->((b&&!c)||(!b&&c)))"}
+{"id":"t0191","formula":"a W Gb"}
+{"id":"t0192","formula":"G(r->(a W b))"}
+{"id":"t0193","formula":"!k&&G((a->(!b&&!l))&&(c<->Xk)&&((s&&!t)->F(a&&X(a U c))))"}
+{"id":"t0194","formula":"G(a&&c)||((a&&c) U (b&&a&&c))"}
+{"id":"t0195","formula":"!a&&!s&&G(r->((X(!c U c)&&X(!((a||s)) U ((a||s)&&p)))&&(w||(X(!c U (l&&p))&&X(!c U (b&&p))))))"}
+{"id":"t0196","formula":"G(r->((X(e&&u)->(XX(a||n)||XXX(a||n)||XXXX(a||n)))&&(!X(e&&u)->((XX(e&&u)->(X(a||n)||XX(a||n)||XXX(a||n)||XXXX(a||n)))&&(!XX(e&&u)->(X(a||n)||XX(a||n))))))"}
+{"id":"t0197","formula":"G(h->((X F(a||x))&&(l->X(!b U (a||x)))&&X(((!((a||x))&&((l&&!((a||x)))->X(!b U (a||x)))) U (a||x)))))&&G(l->XFb)"}
+{"id":"t0198","formula":"Fa&&Fb&&((!c U (a&&(!c U b)))||(!c U (b&&(!c U a))))"}
+{"id":"t0199","formula":"G(a W (b||c))"}
+{"id":"t0200","formula":"G(r->X((G!g)||(!g U (g&&c&&X(Gc||(c U d))))))"}
+{"id":"t0201","formula":"!k&&G((a->(!b&&!l))&&(c<->Xk)&&((s&&!t)->XF(a&&X(a U c))))"}
+{"id":"t0202","formula":"G(Xa->XFb)"}
+{"id":"t0203","formula":"G(s->(p W d))&&G(b->l)&&G(o->X(a&&Xn))"}
+{"id":"t0204","formula":"G(p->(b&&((b&&!r) U (t||f))))&&G(a->XF d)"}
+{"id":"t0205","formula":"G(c->((m&&!o) W a))&&G((b||e||l||s)->!m)"}
+{"id":"t0206","formula":"G(h->(((v&&p) U l)||G(v&&p)))&&G(fault->((a U r)||Ga))"}
+{"id":"t0207","formula":"G(s->(p&&l))&&G(o->F(a&&(n||Fn)))&&G(d->!p)"}
+{"id":"t0208","formula":"G(t->X(Gm||((m&&!d&&!b) U (d||b))))&&G(o->(Xs&&XXc))"}
+{"id":"t0209","formula":"G(s->(c&&(c U k||Gc)))&&G(t->((b->(e&&d))&&(!b->r)))"}
+{"id":"t0210","formula":"G(h->(v&&(p U l)))&&G(f->(a&&((a U r)||Ga)))"}

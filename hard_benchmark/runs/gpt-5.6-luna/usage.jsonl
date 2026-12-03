@@ -1,0 +1,10 @@
+{"batch": "s01", "id": "batch-1796255905-SKlfg7hV0R4C1vLQQ3qc", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 123513, "total_tokens": 226150, "cost": 0.08199784, "is_byok": false}}
+{"batch": "s02", "id": "batch-1796255907-tJm3aZW8ArzjOBXBUzdR", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 126699, "total_tokens": 229336, "cost": 0.07732504, "is_byok": false}}
+{"batch": "s03", "id": "batch-1796255908-uZ50gcpm62IBhlvtdoXS", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 127886, "total_tokens": 230523, "cost": 0.0795595, "is_byok": false}}
+{"batch": "s04", "id": "batch-1796255909-WNXdiDNNtjpetFbDdSP4", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 123850, "total_tokens": 226487, "cost": 0.07601128, "is_byok": false}}
+{"batch": "s05", "id": "batch-1796255910-72OQa2FmeSQlIjHmvE2q", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 124126, "total_tokens": 226763, "cost": 0.07562932, "is_byok": false}}
+{"batch": "s06", "id": "batch-1796255911-fB7tbPxe9gx6cXG5ukVq", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 125872, "total_tokens": 228509, "cost": 0.07667692, "is_byok": false}}
+{"batch": "s07", "id": "batch-1796255912-MsIgIiyuOeG7tlhqqmQB", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 128160, "total_tokens": 230797, "cost": 0.07804972, "is_byok": false}}
+{"batch": "s08", "id": "batch-1796255914-SueETtopXhEnror4PxYA", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 128042, "total_tokens": 230679, "cost": 0.07797892, "is_byok": false}}
+{"batch": "s09", "id": "batch-1796255915-2O9gkdRotUhj7qZS024j", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 124368, "total_tokens": 227005, "cost": 0.0848845, "is_byok": false}}
+{"batch": "s10", "id": "batch-1796255916-XOTSPZmj8VzcK4iqZiLe", "status": "completed", "usage": {"prompt_tokens": 102637, "completion_tokens": 126324, "total_tokens": 228961, "cost": 0.07694812, "is_byok": false}}

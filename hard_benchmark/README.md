@@ -169,7 +169,5 @@ same settings and output folder. The model ID drops the `anthropic/` prefix and 
 ## Not done yet
 
 - Gemini 4 Neon has not run the 17 batch files with step-B questions; its scores cover only the 58-item key.
-- Human sanity check of the created items (`review/rekey_review_created.md`).
-- Freeze the key, items and batches with a `v2` tag.
-- The v1 models have not been run through `openrouter`. Astra and Fable have 3 runs each (see `results.md`).
+- Gemini 3.8 Flash has not been run through `openrouter`; the other 4 v1 models have 10 runs each (see `results.md`).
 - Clarification-question task and fine-tuning splits.

@@ -1,0 +1,15 @@
+{"id":"e0016","formulas":["(a U (b || c))","(a U ((b || c) && a))"]}
+{"id":"e0017","formulas":["G(c -> X(((!d) U (a && !d)) && ((!d) U (b && !d))))","G(c -> X((!d) U (a && !d && ((!d) U (b && !d)))))"]}
+{"id":"e0018","formulas":["G(a -> X(b))","G(a -> X(F(b)))"]}
+{"id":"e0019","formulas":["(G(h -> X((!(a || x)) U (a || x))) && G(l -> X((!b) U b)) && G(h -> X((((!(a || x)) && !b) U (a || x)))))"]}
+{"id":"e0020","formulas":["(G((s && !t) -> X((!c) U (a && !c && X(a U c)))) && G((a && !c) -> X(a U c)) && G(a -> (!l && !b)) && G(c -> X(k)) && !k)"]}
+{"id":"e0021","formulas":["X(a -> b)"]}
+{"id":"e0022","formulas":["F(G(a -> X(b)))","F(G(a -> X(F(b))))"]}
+{"id":"e0023","formulas":["(G(!a && !l && !b) || ((!a && !l && !b) U (a && X(((!c && ((!l || ((p || q) && !h && !k)) && (!b || ((p || q) && !h && !k)))) U (c && ((!l || ((p || q) && !h && !k)) && (!b || ((p || q) && !h && !k)))))))))"]}
+{"id":"e0024","formulas":["F(c && !a && !b)"]}
+{"id":"e0025","formulas":["G((r && w) -> ((p -> X(k)) && (!p -> (X(k) || (X(!k) && X(X(k)))))))","G((r && w) -> X(((!k && (!((r && w)) || X(s))) W k)))"]}
+{"id":"e0026","formulas":["G(F(!a && !b))"]}
+{"id":"e0027","formulas":["(G(!a && !e) || ((!a && !e) U (a && X((G(e -> (g && !h)) && F(c))))))"]}
+{"id":"e0028","formulas":["G((a && X(a)) -> X(X(b)))","G((a && X(a)) -> X(X(F(b))))"]}
+{"id":"e0029","formulas":["G(a -> b)"]}
+{"id":"e0030","formulas":["G((h && X(h)) -> X(f))"]}
