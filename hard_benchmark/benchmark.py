@@ -476,6 +476,9 @@ def openrouter_batch(model, base, jobs, settings):
                                                              **settings)) for _, batch in todo]
             status, made = openrouter_api("POST", "/batches", dict(endpoint="/v1/chat/completions", model=model,
                                                                    requests=requests))
+            if status == 0:
+                sys.exit(f"{model} {sample}: submit failed in transit ({made}); it may have been accepted, so check the "
+                         "Batches tab at https://openrouter.ai/logs before rerunning")
             if status != 202:
                 print(f"{model} {sample}: batch submit returned HTTP {status} {made}; rerun to resubmit", flush=True)
                 failed += [f"{sample}/{batch.name}" for _, batch in todo]
