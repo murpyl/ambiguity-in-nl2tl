@@ -440,7 +440,7 @@ def openrouter_api(method, path, body=None):
         with urllib.request.urlopen(request, timeout=600) as response:
             return response.status, json.loads(response.read())
     except urllib.error.HTTPError as error:
-        return error.code, None
+        return error.code, error.read().decode(errors="replace")[:500]
 
 
 def batch_is_cheaper(model):
@@ -471,7 +471,7 @@ def openrouter_batch(model, base, jobs, settings):
             status, made = openrouter_api("POST", "/batches", dict(endpoint="/v1/chat/completions", model=model,
                                                                    requests=requests))
             if status != 202:
-                print(f"{model} {sample}: batch submit returned HTTP {status}; rerun to resubmit", flush=True)
+                print(f"{model} {sample}: batch submit returned HTTP {status} {made}; rerun to resubmit", flush=True)
                 failed += [f"{sample}/{batch.name}" for _, batch in todo]
                 continue
             ids[sample] = made["id"]
