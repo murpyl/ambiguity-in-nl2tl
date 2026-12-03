@@ -490,6 +490,8 @@ def openrouter_batch(model, base, jobs, settings):
         time.sleep(60)
         for sample, batch_id in list(ids.items()):
             status, batch = openrouter_api("GET", f"/batches/{batch_id}")
+            if status != 200:
+                print(f"{model} {sample}: status check returned HTTP {status} {batch}; retrying", flush=True)
             if status != 200 or batch["status"] not in ("completed", "failed", "expired", "cancelled"):
                 continue
             if batch["status"] == "completed" and batch["results"] is None:
