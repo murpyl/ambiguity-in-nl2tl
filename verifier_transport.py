@@ -31,7 +31,7 @@ def request_directory_name(identity):
 
 def _redact(value):
     """Keep audit data exact except credentials, even if a provider echoes them."""
-    secrets = [s for s in (os.environ.get(n, "") for n in ("OPENROUTER_API_KEY", "ANTHROPIC_API_KEY")) if s]
+    secrets = [s for s in (os.environ.get(n, "") for n in ("OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "CMD_API_KEY")) if s]
 
     def clean(item):
         if isinstance(item, str):

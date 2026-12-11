@@ -56,6 +56,11 @@ tmp/
 /v1/verifier_output/samples/
 /v1/verifier_output/families/
 /hard_benchmark/rekey/requests/
+/hard_benchmark/created/prelim
+/finetune/rekey/requests/
+/finetune/rekey/smoke_*.json
+/finetune/created/prompts/
+/verifier_output/
 *.log
 
 #Devin
