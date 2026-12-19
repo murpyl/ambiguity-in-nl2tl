@@ -112,9 +112,10 @@ class Cache:
             return self.long.request(stage, model, messages, check)
 
 
-def load(limit=None):
-    """finetune/created/dataset.json rows in pair_id order; key tNNN is the judge-facing id."""
-    data = json.loads((HERE / "created" / "dataset.json").read_text())
+def load(limit=None, dataset_path=None):
+    """Dataset rows in pair_id order; key tNNN is the judge-facing id."""
+    src = Path(dataset_path) if dataset_path else (HERE / "created" / "dataset.json")
+    data = json.loads(src.read_text())
     rows = [data[key] for key in sorted(data)]
     if limit is not None:
         rows = rows[:limit]
@@ -133,18 +134,22 @@ def pair(n, attempt, g):
     return writer, next((j for j in others if j not in g["origins"]), others[0])
 
 
-def run(paid, limit=None):
-    items, rng = load(limit), random.Random(SEED)
+def run(paid, limit=None, dataset_path=None, out_dir=None, rekeyed_path=None):
+    global OUT
+    if out_dir is not None:
+        OUT = Path(out_dir)
+        OUT.mkdir(parents=True, exist_ok=True)
+    items, rng = load(limit, dataset_path=dataset_path), random.Random(SEED)
     cache = Cache(RoutedTransport() if paid else Offline())
     batches = [items[n:n + DISCOVER_BATCH] for n in range(0, len(items), DISCOVER_BATCH)]
     pool = ThreadPoolExecutor(WORKERS)
     try:
-        _run_stages(items, rng, cache, paid, batches, pool, limit)
+        _run_stages(items, rng, cache, paid, batches, pool, limit, rekeyed_path=rekeyed_path)
     finally:
         pool.shutdown(wait=False, cancel_futures=True)  # stop queued paid calls on error or Ctrl-C
 
 
-def _run_stages(items, rng, cache, paid, batches, pool, limit):
+def _run_stages(items, rng, cache, paid, batches, pool, limit, rekeyed_path=None):
     def discover(judge, batch):
         def check(content):
             return {k: interpretations(r) for k, r in
@@ -234,10 +239,10 @@ def _run_stages(items, rng, cache, paid, batches, pool, limit):
     for rec in records:
         kept = [g for g in rec["groups"] if g["kept"]]
         rec["clears"] = [dict(nl=g["clear"]["nl"], reading=n, gold=g["formula"]) for n, g in enumerate(kept)]
-    write(records, smoke=limit is not None)
+    write(records, smoke=limit is not None, rekeyed_path=rekeyed_path)
 
 
-def write(records, smoke=False):
+def write(records, smoke=False, rekeyed_path=None):
     out, kept_by, dropped_by = [], Counter(), Counter()
     for rec in records:
         kept = [g for g in rec["groups"] if g["kept"]]
@@ -250,7 +255,12 @@ def write(records, smoke=False):
                         family=rec["family"], types=rec["types"], propositions=rec["propositions"], nl=rec["nl"],
                         golds=[g["formula"] for g in kept], clears=rec["clears"]))
     stem = "smoke_" if smoke else ""
-    rekeyed = OUT / f"{stem}rekeyed.json" if smoke else HERE / "rekeyed.json"
+    if rekeyed_path is not None and not smoke:
+        rekeyed = Path(rekeyed_path)
+    elif smoke or OUT != HERE / "rekey":
+        rekeyed = OUT / f"{stem}rekeyed.json"
+    else:
+        rekeyed = HERE / "rekeyed.json"
     rekeyed.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     (OUT / f"{stem}records.json").write_text(json.dumps(records, indent=2, ensure_ascii=False))
     old = new_only = lost = 0
@@ -271,8 +281,13 @@ def write(records, smoke=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "run":
-        limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
-        run(True, limit)
-    else:
-        run(False)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["plan", "run"])
+    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--dataset", default=None)
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--rekeyed", default=None)
+    args = ap.parse_args()
+    run(args.cmd == "run", limit=args.limit, dataset_path=args.dataset,
+        out_dir=args.out, rekeyed_path=args.rekeyed)

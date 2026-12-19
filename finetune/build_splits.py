@@ -111,13 +111,25 @@ def check(items, examples):
 
 
 def main():
-    items = json.loads((HERE / "rekeyed.json").read_text())
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--in", dest="in_path", default=str(HERE / "rekeyed.json"))
+    ap.add_argument("--out", dest="out_dir", default=None)
+    args = ap.parse_args()
+    if args.out_dir is None:
+        if Path(args.in_path).resolve() != (HERE / "rekeyed.json").resolve():
+            raise ValueError("Pass --out explicitly when using a custom --in to avoid overwriting finetune/data/")
+        out_dir = OUT
+    else:
+        out_dir = Path(args.out_dir)
+
+    items = json.loads(Path(args.in_path).read_text())
     for n, item in enumerate(items, 1):
         g = item["golds"]
         item["relations"] = {f"{i}-{j}": relation(g[i], g[j]) for i in range(len(g)) for j in range(i + 1, len(g))}
         item["traces"] = traces_for(item)
-    OUT.mkdir(exist_ok=True)
-    (OUT / "items.json").write_text(json.dumps(items, indent=2, ensure_ascii=False))
+    out_dir.mkdir(exist_ok=True)
+    (out_dir / "items.json").write_text(json.dumps(items, indent=2, ensure_ascii=False))
 
     counters = Counter()
     examples = []
@@ -134,10 +146,10 @@ def main():
     for split in ("train", "val"):
         rows = [e for e in examples if e["split"] == split]
         rng.shuffle(rows)
-        with open(OUT / f"{split}_rl.jsonl", "w") as f:
+        with open(out_dir / f"{split}_rl.jsonl", "w") as f:
             for e in rows:
                 f.write(json.dumps(e, ensure_ascii=False) + "\n")
-        with open(OUT / f"{split}_sft.jsonl", "w") as f:
+        with open(out_dir / f"{split}_sft.jsonl", "w") as f:
             for e in rows:
                 meta = {k: e[k] for k in ("id", "item_id", "task", "kind", "domain", "types")}
                 f.write(json.dumps({"messages": [{"role": "user", "content": e["prompt"]},
@@ -151,7 +163,7 @@ def main():
         print(f"{split}: {len(rows)} examples; per task {dict(per_task)}")
         for (task, kind), n in sorted(per_kind.items()):
             print(f"  {task}/{kind}: {n}")
-    print(f"wrote {OUT}/items.json, train_rl.jsonl, val_rl.jsonl, train_sft.jsonl, val_sft.jsonl")
+    print(f"wrote {out_dir}/items.json, train_rl.jsonl, val_rl.jsonl, train_sft.jsonl, val_sft.jsonl")
 
 
 if __name__ == "__main__":

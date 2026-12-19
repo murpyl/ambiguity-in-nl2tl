@@ -60,6 +60,10 @@ tmp/
 /finetune/rekey/requests/
 /finetune/rekey/smoke_*.json
 /finetune/created/prompts/
+/finetune/created_multi/
+/finetune/rekey_multi/
+/finetune/evals/
+/finetune/runs/
 /verifier_output/
 *.log
 
