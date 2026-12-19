@@ -247,11 +247,19 @@ def generate_item(cache, item):
     if readings is None:
         return item["pair_id"], None, rejected
 
+    def parse_sentence_obj(text):
+        obj = parse_json_obj(text)
+        nl_val = obj.get("nl")
+        if not isinstance(nl_val, str) or not nl_val.strip():
+            raise ValueError("missing or empty nl")
+        return obj
+
     s_msgs = sentence_messages(item, readings)
-    s_obj = cache.request("sentence", item["creator"], s_msgs, parse_json_obj)
-    nl = s_obj.get("nl")
-    if not isinstance(nl, str) or not nl.strip():
-        return item["pair_id"], None, [{"stage": "sentence", "error": "empty nl"}]
+    try:
+        s_obj = cache.request("sentence", item["creator"], s_msgs, parse_sentence_obj)
+    except BatchError as exc:
+        return item["pair_id"], None, [{"stage": "sentence", "error": str(exc)}]
+    nl = s_obj["nl"]
 
     row = dict(
         kind="ambiguous",
