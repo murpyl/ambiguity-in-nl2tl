@@ -73,6 +73,29 @@ async def run_eval(args, rows):
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     pred_path = out_dir / "predictions.jsonl"
+    cfg_path = out_dir / "eval_config.json"
+    cur_cfg = {
+        "model": args.model,
+        "model_path": args.model_path,
+        "mode": args.mode,
+        "effort": args.effort,
+        "max_tokens": args.max_tokens,
+        "temperature": args.temperature,
+    }
+    if pred_path.exists():
+        prev_cfg = None
+        if cfg_path.exists():
+            prev_cfg = json.loads(cfg_path.read_text())
+        elif (out_dir / "metrics.json").exists():
+            m = json.loads((out_dir / "metrics.json").read_text())
+            src = m.get("config") or m.get("meta") or {}
+            prev_cfg = {k: src.get(k) for k in cur_cfg}
+        if prev_cfg is not None and prev_cfg != cur_cfg:
+            raise ValueError(
+                f"Cached predictions in {out_dir} were generated with {prev_cfg}, not {cur_cfg}; "
+                "use a different --out directory or delete stale cache files."
+            )
+    cfg_path.write_text(json.dumps(cur_cfg, indent=2, ensure_ascii=False))
 
     done = {}
     if pred_path.exists():
