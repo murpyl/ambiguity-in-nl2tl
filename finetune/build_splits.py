@@ -114,9 +114,14 @@ def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--in", dest="in_path", default=str(HERE / "rekeyed.json"))
-    ap.add_argument("--out", dest="out_dir", default=str(OUT))
+    ap.add_argument("--out", dest="out_dir", default=None)
     args = ap.parse_args()
-    out_dir = Path(args.out_dir)
+    if args.out_dir is None:
+        if Path(args.in_path).resolve() != (HERE / "rekeyed.json").resolve():
+            raise ValueError("Pass --out explicitly when using a custom --in to avoid overwriting finetune/data/")
+        out_dir = OUT
+    else:
+        out_dir = Path(args.out_dir)
 
     items = json.loads(Path(args.in_path).read_text())
     for n, item in enumerate(items, 1):

@@ -257,8 +257,10 @@ def write(records, smoke=False, rekeyed_path=None):
     stem = "smoke_" if smoke else ""
     if rekeyed_path is not None and not smoke:
         rekeyed = Path(rekeyed_path)
+    elif smoke or OUT != HERE / "rekey":
+        rekeyed = OUT / f"{stem}rekeyed.json"
     else:
-        rekeyed = OUT / f"{stem}rekeyed.json" if smoke else HERE / "rekeyed.json"
+        rekeyed = HERE / "rekeyed.json"
     rekeyed.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     (OUT / f"{stem}records.json").write_text(json.dumps(records, indent=2, ensure_ascii=False))
     old = new_only = lost = 0
