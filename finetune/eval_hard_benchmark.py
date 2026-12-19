@@ -46,7 +46,7 @@ def write_task_files(out_dir, rows, preds):
         if task == "translate" and isinstance(obj.get("formula"), str):
             by_task[task].append({"id": r["id"], "formula": obj["formula"]})
         elif task == "enumerate" and isinstance(obj.get("formulas"), list):
-            fs = [f for f in obj["formulas"] if isinstance(f, str)]
+            fs = [f if isinstance(f, str) else "" for f in obj["formulas"]]
             by_task[task].append({"id": r["id"], "formulas": fs})
         elif task == "traces" and obj.get("answer") is not None:
             by_task[task].append({"id": r["id"], "answer": str(obj["answer"]).strip().lower()})

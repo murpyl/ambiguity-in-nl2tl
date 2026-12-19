@@ -217,14 +217,15 @@ def score_predictions(rows, preds):
             for r in subset:
                 p = preds.get(r["id"], {}).get("parsed") or {}
                 raw_fs = p.get("formulas") if isinstance(p.get("formulas"), list) else []
+                bad_entries = sum(1 for f in raw_fs if not isinstance(f, str))
                 fs = [f for f in raw_fs if isinstance(f, str)]
                 found = [classify(f, r["golds"], r["propositions"]) for f in fs]
                 hit = {c for c in found if c is not None and c >= 0}
-                extra = sum(1 for c in found if c is None or c < 0)
+                extra = sum(1 for c in found if c is None or c < 0) + bad_entries
                 covered += len(hit) == len(r["golds"])
                 exact += len(hit) == len(r["golds"]) and extra == 0
                 recall += len(hit) / len(r["golds"])
-                precision += (len(hit) / (len(hit) + extra)) if found else 0.0
+                precision += (len(hit) / (len(hit) + extra)) if (len(hit) + extra) else 0.0
             n = len(subset)
             return {
                 "exact_set": {"correct": exact, "total": n, "percent": pct(exact, n)},

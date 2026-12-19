@@ -53,12 +53,13 @@ def reward_example(row, obj, enum_beta=1.0):
         raw_fs = obj.get("formulas")
         if not isinstance(raw_fs, list) or not raw_fs:
             return 0.0
+        bad_entries = sum(1 for f in raw_fs if not isinstance(f, str))
         fs = [f for f in raw_fs if isinstance(f, str)]
         if not fs:
             return 0.0
         found = [classify(f, row["golds"], row["propositions"]) for f in fs]
         hit = {c for c in found if c is not None and c >= 0}
-        extra = sum(1 for c in found if c is None or c < 0)
+        extra = sum(1 for c in found if c is None or c < 0) + bad_entries
         dups = sum(1 for c in found if c is not None and c >= 0) - len(hit)
         recall = len(hit) / len(row["golds"])
         precision = len(hit) / (len(hit) + extra + dups) if (len(hit) + extra + dups) else 0.0
