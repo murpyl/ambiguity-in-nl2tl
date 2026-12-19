@@ -143,7 +143,7 @@ async def run_grpo(args):
     train_rows = [json.loads(l) for l in Path(args.train).read_text().splitlines() if l.strip()]
     val_rows = [json.loads(l) for l in Path(args.val).read_text().splitlines() if l.strip()]
 
-    tok, rname, renderer, prefill_toks = load_renderer(args.model, mode=args.mode)
+    tok, rname, renderer, prefill_toks = load_renderer(args.model, mode=args.mode, effort=args.effort)
     stop_seqs = renderer.get_stop_sequences()
 
     sc = tinker.ServiceClient()

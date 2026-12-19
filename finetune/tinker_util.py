@@ -5,8 +5,8 @@ import tinker
 from tinker_cookbook import hyperparam_utils, model_info, renderers, tokenizer_utils
 
 
-def select_renderer_name(model_name, mode="non-thinking"):
-    """Pick the best renderer name for model_name and mode ('non-thinking' or 'thinking')."""
+def select_renderer_name(model_name, mode="non-thinking", effort=None):
+    """Pick the best renderer name for model_name, mode ('non-thinking' or 'thinking'), and effort."""
     try:
         names = list(model_info.get_recommended_renderer_names(model_name))
     except KeyError:
@@ -18,6 +18,12 @@ def select_renderer_name(model_name, mode="non-thinking"):
     if mode == "non-thinking":
         for n in names:
             if "disable_thinking" in n:
+                return n
+        return names[0]
+    if effort is not None:
+        bucket = "low_reasoning" if effort <= 0.35 else ("high_reasoning" if effort <= 0.75 else "xhigh_reasoning")
+        for n in names:
+            if n.endswith(bucket):
                 return n
     return names[0]
 
@@ -36,11 +42,21 @@ def _accepts_effort(fn):
     return "effort" in inspect.signature(fn).parameters
 
 
-def load_renderer(model_name, mode="non-thinking"):
+def load_renderer(model_name, mode="non-thinking", effort=None):
     """Return (tokenizer, renderer_name, renderer, prefill_toks)."""
     tok = tokenizer_utils.get_tokenizer(model_name)
-    rname = select_renderer_name(model_name, mode=mode)
+    rname = select_renderer_name(model_name, mode=mode, effort=effort)
     renderer = renderers.get_renderer(rname, tok)
+    if (
+        mode == "thinking"
+        and effort is not None
+        and not _accepts_effort(renderer.build_generation_prompt)
+        and not rname.endswith(("low_reasoning", "high_reasoning", "xhigh_reasoning"))
+    ):
+        raise ValueError(
+            f"Renderer {rname!r} for {model_name} does not support configurable thinking --effort={effort}; "
+            "omit --effort or use a model/renderer with reasoning effort support."
+        )
     prefill_toks = []
     if mode == "non-thinking" and _accepts_effort(renderer.build_generation_prompt):
         # Inkling TmlV0Renderer requires [<|message_model|>, <|content_text|>] prefill to disable thinking.

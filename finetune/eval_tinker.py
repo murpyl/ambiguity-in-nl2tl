@@ -109,7 +109,7 @@ async def run_eval(args, rows):
     if not todo:
         return done
 
-    tok, rname, renderer, prefill_toks = load_renderer(args.model, mode=args.mode)
+    tok, rname, renderer, prefill_toks = load_renderer(args.model, mode=args.mode, effort=args.effort)
     stop_seqs = renderer.get_stop_sequences()
 
     sc = tinker.ServiceClient()
