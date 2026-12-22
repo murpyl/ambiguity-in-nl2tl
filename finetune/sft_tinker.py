@@ -4,7 +4,7 @@ Trains with TmlV0Renderer at effort=0.0 (direct JSON assistant responses, no thi
 tracks train and val_sft.jsonl NLL each epoch, saves sampler weights every epoch, and saves
 training state for the best val-NLL epoch.
 
-    PYTHONPATH=. /opt/miniconda3/envs/ltl/bin/python finetune/sft_tinker.py \\
+    PYTHONPATH=. python finetune/sft_tinker.py \\
         --out finetune/runs/sft_nonthink_r32_e3
 """
 

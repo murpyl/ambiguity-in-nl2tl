@@ -12,7 +12,7 @@ From the repository root, rebuild the active dataset and audit with the standard
 
 ```sh
 python3 candidate_screening/merged/build.py
-PYTHONPATH=. /opt/miniconda3/envs/ltl/bin/python candidate_screening/merged/prepare_hard_screen.py --out-dir /tmp/curated-hard-screen
+PYTHONPATH=. python candidate_screening/merged/prepare_hard_screen.py --out-dir /tmp/curated-hard-screen
 ```
 
 Read an earlier artifact directly from the archive without restoring old files into the project.

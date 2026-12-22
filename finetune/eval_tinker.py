@@ -3,7 +3,7 @@
 Runs single-question examples across translate, enumerate, and traces at temperature=0.0,
 caches raw completions to <out>/predictions.jsonl (resumable), and writes <out>/metrics.json.
 
-    PYTHONPATH=. /opt/miniconda3/envs/ltl/bin/python finetune/eval_tinker.py \\
+    PYTHONPATH=. python finetune/eval_tinker.py \\
         --model thinkingmachines/Inkling-2-Mini:peft:65536:free \\
         --mode non-thinking --out finetune/evals/inkling2_mini_free_nonthink
 """

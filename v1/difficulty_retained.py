@@ -303,7 +303,7 @@ def write_report(path, aggregate, predictions, cutoff):
         "Results measure prediction of cached outcomes and require validation on new models, new draws, and independently adjudicated inputs.",
         "This experiment measures difficulty prediction. An ambiguity classifier and clarification interventions require separate evaluation.",
         "",
-        "Run from the repository root with `/opt/miniconda3/envs/ltl/bin/python difficulty_retained.py`.",
+        "Run from the repository root with `python difficulty_retained.py`.",
         "features.json stores input features, draw indices, and targets. predictions.json stores family-held-out predictions.",
         "scores.json stores per-run metrics and metadata. predictors.joblib stores 11 output-only fits on all clear statements for later inference.",
         "The saved split predictors expect five draws per feature model, and excluded-model predictors expect ten draws from each other model.",

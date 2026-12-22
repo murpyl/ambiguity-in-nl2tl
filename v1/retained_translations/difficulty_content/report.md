@@ -63,7 +63,7 @@ The current data contain 124 clear statements in eight families. The cases are m
 Content models may learn recurring words or formula fragments. Family-held-out evaluation reduces this risk without eliminating it.
 The fixed settings were selected before running this comparison. New families and new draws are needed to assess generalization.
 
-Run from the repository root with `/opt/miniconda3/envs/ltl/bin/python difficulty_content_retained.py`.
+Run from the repository root with `python difficulty_content_retained.py`.
 The script reads existing split metadata from difficulty/features.json, then rescoring verifies the independent target labels.
 Outputs include predictions.json, scores.json, consistently_wrong.json, and predictors.joblib.
 The saved predictors expect the sentence and proposition definitions plus five generated formulas from their named target model.

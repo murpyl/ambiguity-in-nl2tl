@@ -55,6 +55,6 @@ Prior work addresses wrong answers inflating entropy in [ambiguity detection for
 
 ## Reproduction
 
-From the repository root, run `/opt/miniconda3/envs/ltl/bin/python analyze_difficulty_ambiguity.py`.
+From the repository root, run `python analyze_difficulty_ambiguity.py`.
 
 The script recomputes semantic classes from 9,150 cached draws and checks class counts, entropies, accuracy, and parse counts for all 915 model–statement results against saved metrics. It verifies the entropy identity and recomputes each held-out pair error from raw scores. A manual smoke check recovered two accepted classes with zero errors, ten identical wrong outputs with zero entropy, and an unparseable output.

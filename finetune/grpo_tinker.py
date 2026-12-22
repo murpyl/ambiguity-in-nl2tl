@@ -5,7 +5,7 @@ Samples G completions per prompt from train_rl.jsonl, scores each locally with S
 advantages, and updates LoRA weights on-policy via Tinker's importance_sampling loss.
 Evaluates greedily on val_rl.jsonl every --eval-every steps and saves checkpoints.
 
-    PYTHONPATH=. /opt/miniconda3/envs/ltl/bin/python finetune/grpo_tinker.py \\
+    PYTHONPATH=. python finetune/grpo_tinker.py \\
         --init-state tinker://.../weights/nl2tl_sft_nonthink_best_ep3 \\
         --out finetune/runs/grpo_nonthink_sft3
 """
