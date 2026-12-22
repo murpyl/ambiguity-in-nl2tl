@@ -26,15 +26,21 @@ RESEARCH.md
 *.safetensors
 *.pt
 *.pth
+*.joblib
 *.csv
 *.log
 output/
 tmp/
 
 # Pipeline caches & run outputs
-/v1/verifier_output/requests/
-/v1/verifier_output/samples/
-/v1/verifier_output/families/
+/v1/archive/
+/v1/verifier_output/
+/v1/hard_benchmark/
+/v1/candidate_screening/*
+!/v1/candidate_screening/merged/
+/v1/candidate_screening/merged/*
+!/v1/candidate_screening/merged/unified/
+/v1/candidate_screening/merged/unified/probes.json
 /hard_benchmark/rekey/requests/
 /hard_benchmark/created/prelim/
 /finetune/rekey/requests/
