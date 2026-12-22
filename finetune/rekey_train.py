@@ -3,11 +3,12 @@
 Each judge blindly discovers readings of each sentence, Spot merges them with the creator's planned readings,
 a writer/reader judge pair verifies one clear sentence per surviving candidate, then all three judges vote;
 a candidate stays with 2 of 3 votes and an item stays with 2 or more readings. Calls are content-addressed
-under finetune/rekey/, so reruns resume; anthropic/* models go to Anthropic's OpenAI-compatible endpoint,
-everything else to the Command Code Provider API.
+under finetune/rekey/, so reruns resume; anthropic/* models route to Anthropic's OpenAI-compatible endpoint
+when ANTHROPIC_API_KEY is set, and all other models (or all models if only OPENROUTER_API_KEY is set) go to
+OpenRouter.
 
     PYTHONPATH=. python finetune/rekey_train.py plan          # no network: counts from cached discovery
-    PYTHONPATH=. python finetune/rekey_train.py run           # paid calls; needs CMD_API_KEY, ANTHROPIC_API_KEY
+    PYTHONPATH=. python finetune/rekey_train.py run           # paid calls; needs OPENROUTER_API_KEY (and optionally ANTHROPIC_API_KEY)
     PYTHONPATH=. python finetune/rekey_train.py run --limit 2 # smoke test; writes rekey/smoke_rekeyed.json
 """
 
@@ -22,9 +23,10 @@ from pathlib import Path
 from hard_benchmark.benchmark import SEED, equivalent
 from hard_benchmark.rekey import (Offline, back_messages, discover_messages, group, ids_match,
                                   interpretations, rewrite_messages, valid, validate_messages)
-from verifier_transport import BatchCache, BatchError, OpenRouterTransport, _api_error, request_directory_name
+from verifier_transport import BatchCache, BatchError, OpenRouterTransport, request_directory_name
 
-JUDGES = ("deepseek/deepseek-v4.1-flash", "anthropic/claude-haiku-5.5", "gpt-5.6-luna")  # Command Code catalog IDs; anthropic/* routes to Anthropic's endpoint
+JUDGES = ("deepseek/deepseek-v4.1-flash", "anthropic/claude-haiku-5.5", "gpt-5.6-luna")
+OPENROUTER_MODEL_ALIASES = {"gpt-5.6-luna": "openai/gpt-5.6-luna"}
 VOTES_NEEDED = 2
 DISCOVER_BATCH = 10
 WORKERS = 12
@@ -36,47 +38,20 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "rekey"
 
 
-class CommandCodeTransport:
-    """Command Code Provider API (OpenAI-compatible chat completions) using CMD_API_KEY."""
-
-    BASE_URL = "https://api.commandcode.ai/provider/v1"
-
-    def __init__(self):
-        from dotenv import load_dotenv
-        from openai import OpenAI
-
-        load_dotenv()
-        key = os.environ.get("CMD_API_KEY")
-        if not key:
-            raise BatchError("configuration", "CMD_API_KEY is not set")
-        # This module owns bounded retries so SDK retries cannot multiply them.
-        self.client = OpenAI(api_key=key, base_url=self.BASE_URL, max_retries=0, timeout=600)
-
-    def complete(self, model, messages, settings):
-        try:
-            response = self.client.chat.completions.create(model=model, messages=messages, **settings)
-            return response.model_dump(mode="json")
-        except Exception as exc:
-            error = _api_error(getattr(exc, "body", None), getattr(exc, "status_code", None),
-                               type(exc).__name__)
-            error.response_body = getattr(exc, "body", None)
-            raise error from None
-
-
 class RoutedTransport:
-    """anthropic/* goes to Anthropic's OpenAI-compatible endpoint; all other models to Command Code."""
+    """Route anthropic/* to Anthropic when ANTHROPIC_API_KEY is set; everything else goes to OpenRouter."""
 
     def __init__(self):
         # Eager: worker threads must not race on load_dotenv() inside the transports.
-        self._cmd = CommandCodeTransport()
-        self._anthropic = OpenRouterTransport(anthropic=True)
+        self._openrouter = OpenRouterTransport()
+        self._anthropic = OpenRouterTransport(anthropic=True) if os.environ.get("ANTHROPIC_API_KEY") else None
 
     def complete(self, model, messages, settings):
-        if model.startswith("anthropic/"):
+        if model.startswith("anthropic/") and self._anthropic is not None:
             # Anthropic's endpoint rejects "temperature" for this model ("deprecated"); drop it there only.
             settings = {k: v for k, v in settings.items() if k != "temperature"}
             return self._anthropic.complete(model.split("/")[-1].replace(".", "-"), messages, settings)
-        return self._cmd.complete(model, messages, settings)
+        return self._openrouter.complete(OPENROUTER_MODEL_ALIASES.get(model, model), messages, settings)
 
 
 class Cache:

@@ -1,5 +1,8 @@
 # Tinker Fine-Tuning Results: Ambiguous NL2LTL (SFT + Spot-Reward GRPO)
 
+Note: `tinker://` URI's are private to your tinker account. Reproduction should use own links and use the SFT/GRPO commands
+Prerequisites: `TINKER_API_KEY`, `tinker` SDK, local `spot`
+
 This document summarizes our Tinker LoRA fine-tuning experiments (`SFT` and on-policy `GRPO` with exact local Spot rewards) across **three model families** on strictly domain-disjoint synthetic training data, evaluated on the frozen `hard_benchmark/` (97 items, 878 questions: 391 `translate`, 97 `enumerate`, 390 `traces`).
 
 ---
