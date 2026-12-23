@@ -1,5 +1,8 @@
 # Tinker Fine-Tuning Results: Ambiguous NL2LTL (SFT + Spot-Reward GRPO)
 
+Note: `tinker://` URI's are private to your tinker account. Reproduction should use own links and use the SFT/GRPO commands
+Prerequisites: `TINKER_API_KEY`, `tinker` SDK, local `spot`
+
 This document summarizes our Tinker LoRA fine-tuning experiments (`SFT` and on-policy `GRPO` with exact local Spot rewards) across **three model families** on strictly domain-disjoint synthetic training data, evaluated on the frozen `hard_benchmark/` (97 items, 878 questions: 391 `translate`, 97 `enumerate`, 390 `traces`).
 
 ---
@@ -70,7 +73,7 @@ All Tinker runs below use `mode=non-thinking`, `temperature=0.0`, single-questio
 **Remaining error modes:**
 - Syntax/atom errors are nearly eliminated (`<3%` of predicted formulas across all three models).
 - All fine-tuned models score `0.0%` on 10 `old` families completely outside the 4 trained ambiguity types (`interacting_obligations`, `exception_waiver`, `positional_selection`, `windowed_duty`, `standing_duty`, `lockout`, `first_selection`, `windowed_resource`, `scoped_chain`, `matching`).
-- Exact-set accuracy on 4–8 reading OOD items remains `0.0%` non-thinking; a short structured scratchpad (Fix #3) or training coverage of additional ambiguity types are natural next levers.
+- Exact-set accuracy on 4–8 reading OOD items remains `0.0%` non-thinking; a short structured scratchpad or training coverage of additional ambiguity types are natural next levers.
 
 ---
 

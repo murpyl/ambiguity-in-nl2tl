@@ -18,7 +18,7 @@ conda activate ltl
 python -m pip install openai python-dotenv
 ```
 
-The existing local environment `/opt/miniconda3/envs/ltl/bin/python` already has
+The existing local environment `python` already has
 these dependencies. All commands below run from the repository root. Set
 `OPENROUTER_API_KEY` in the environment or the repository's `.env` before paid
 execution. Do not put credentials into command arguments or output files.

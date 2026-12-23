@@ -26,7 +26,7 @@ Collect translations and evaluate self-consistency (rerun the same command to
 resume missing samples):
 
 ```sh
-/opt/miniconda3/envs/ltl/bin/python self_consistency_retained.py --execute --samples 10
+python self_consistency_retained.py --execute --samples 10
 ```
 
 Each worker batch is checkpointed atomically. If an entire batch fails, execution
@@ -53,13 +53,13 @@ The initial budget and prompt remain unchanged.
 Recompute vote accuracy from saved translations without API calls:
 
 ```sh
-/opt/miniconda3/envs/ltl/bin/python self_consistency_retained.py --evaluate-only --samples 10
+python self_consistency_retained.py --evaluate-only --samples 10
 ```
 
 Compute diversity and paired comparisons after collection:
 
 ```sh
-/opt/miniconda3/envs/ltl/bin/python analyze_correlation_retained.py retained_translations
+python analyze_correlation_retained.py retained_translations
 ```
 
 Outputs in `retained_translations/`:

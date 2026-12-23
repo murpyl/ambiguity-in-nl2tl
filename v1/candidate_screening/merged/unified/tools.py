@@ -1,7 +1,7 @@
 """Check, export and score the unified dataset, and build proposition-polarity probes.
 
 Run from the repository root with the Spot environment:
-    PYTHONPATH=. /opt/miniconda3/envs/ltl/bin/python candidate_screening/merged/unified/tools.py check
+    PYTHONPATH=. python candidate_screening/merged/unified/tools.py check
     ... tools.py blind                      # opaque IDs, English and propositions for the ambiguous items
     ... tools.py score PREDICTIONS.json      # [{"id": "z001", "formula": "..."}], any-gold exact equivalence
     ... tools.py polarity [--seed N] [--only clean]   # probe inputs with negated, relettered propositions

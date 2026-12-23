@@ -7,7 +7,7 @@ until_end+first_occurrence and followed_by+scope, plus all 3-type triples, are h
 
     PYTHONPATH=. python finetune/create_train.py plan     # design table and counts
     PYTHONPATH=. python finetune/create_train.py step     # read created/replies, write the next created/prompts
-Repeat: run each created/prompts/<creator>/<file> with that creator's subagent, save the reply verbatim as
+Repeat: run each created/prompts/<creator>/<file> with that creator model, save the reply verbatim as
 created/replies/<creator>/<file>, run step again; when nothing is pending, step writes dataset.json.
 """
 
@@ -259,7 +259,7 @@ def plan(items):
     bad = [(d, p) for d, props in DOMAINS.items() for p in props if len(p) != 1 or not p.islower()]
     print(f"proposition keys that are not single lowercase letters: {bad if bad else 'none'}")
     runs = sum(-(-c // BATCH) for c in Counter(i["creator"] for i in items).values())
-    print(f"creator subagent runs ({BATCH} items each): {2 * runs} if every formula set passes Spot first time "
+    print(f"creator model runs ({BATCH} items each): {2 * runs} if every formula set passes Spot first time "
           f"({runs} formulas + {runs} sentence), at most {(ATTEMPTS + 1) * runs}")
     print("--- formulas prompt entry, first single item\n" + formula_entry(items[0]))
     print("--- formulas prompt entry, first pair item\n" + formula_entry(items[PER_GROUP * 4]))
@@ -299,7 +299,7 @@ def step(items):
     print(f"{len(done)} of {len(items)} items done, {len(dropped)} dropped {dropped}, "
           f"{sum(len(e) for e in pending.values())} pending in {files} prompt files under {CREATED / 'prompts'}")
     if files:
-        print("run each prompt with its creator's subagent, save the replies under created/replies, then run step again")
+        print("run each prompt with its creator model, save the replies under created/replies, then run step again")
     else:
         (CREATED / "dataset.json").write_text(json.dumps(done, indent=2, ensure_ascii=False))
         print(f"wrote {CREATED / 'dataset.json'}; per creator {dict(Counter(r['creator'] for r in done.values()))}")

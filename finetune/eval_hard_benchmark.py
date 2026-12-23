@@ -5,7 +5,7 @@ finetune.build_splits.prompt (matching the fine-tuning prompt format), runs resu
 sampling, writes translate.json / enumerate.json / traces.json, and scores with
 hard_benchmark.benchmark.score().
 
-    PYTHONPATH=. /opt/miniconda3/envs/ltl/bin/python finetune/eval_hard_benchmark.py \
+    PYTHONPATH=. python finetune/eval_hard_benchmark.py \
         --model-path tinker://... --mode non-thinking --out finetune/evals/hard_sft_ep3
 """
 
